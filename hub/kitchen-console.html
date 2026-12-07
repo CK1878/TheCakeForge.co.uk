@@ -186,7 +186,7 @@
 
         <div class="header-actions">
             <button onclick="connectBluetoothPrinter()" class="btn-secondary" style="background: rgba(184,115,51,0.2); border: 1px solid var(--copper); color: var(--copper);">
-                <span>🖨️</span> <span id="bt-status">Connect Munbyn</span>
+                <span>Printer</span> <span id="bt-status">Connect Munbyn</span>
             </button>
 
             <div class="staff-selector-box">
@@ -198,7 +198,7 @@
             </div>
 
             <a href="inventory.html" class="btn-secondary" style="text-decoration:none; text-align:center;">Stock Cupboard</a>
-            <button class="btn-action" onclick="exportDailyPdf()">🖨️ Export Daily Log</button>
+            <button class="btn-action" onclick="exportDailyPdf()">Export Daily Log</button>
             <div id="clock-container">
                 <div id="clock">00:00:00</div>
                 <div id="date">Loading...</div>
@@ -210,8 +210,8 @@
         <div class="mode-title">SFBB Operational State:</div>
         <div class="mode-buttons">
             <button class="btn-mode active" id="mode-standard" onclick="setOperationalMode('STANDARD')">Standard Session</button>
-            <button class="btn-mode" id="mode-peak" onclick="setOperationalMode('PEAK')">🔥 Peak Production</button>
-            <button class="btn-mode" id="mode-warm" onclick="setOperationalMode('WARM')">☀️ Warm Weather Mode</button>
+            <button class="btn-mode" id="mode-peak" onclick="setOperationalMode('PEAK')">Peak Production</button>
+            <button class="btn-mode" id="mode-warm" onclick="setOperationalMode('WARM')">Warm Weather Mode</button>
         </div>
     </div>
 
@@ -220,7 +220,7 @@
         <section class="panel panel-full" id="panel-checklists">
             <div class="panel-header" onclick="togglePanelCollapse('panel-checklists')">
                 <div class="panel-header-left">
-                    <span class="collapse-chevron">▼</span>
+                    <span class="collapse-chevron">v</span>
                     <h2>Opening & Closing SFBB Safety Checklists</h2>
                 </div>
                 <div class="panel-header-right">
@@ -233,7 +233,7 @@
                     <!-- OPENING CHECKS COLUMN -->
                     <div class="checklist-column">
                         <div class="checklist-col-header">
-                            <span class="checklist-col-title opening">🌅 Opening Checks</span>
+                            <span class="checklist-col-title opening">Opening Checks</span>
                             <span class="timestamp" id="opening-progress-label">0/0</span>
                         </div>
 
@@ -258,7 +258,7 @@
                     <!-- CLOSING CHECKS COLUMN -->
                     <div class="checklist-column">
                         <div class="checklist-col-header">
-                            <span class="checklist-col-title closing">🌙 Closing Checks</span>
+                            <span class="checklist-col-title closing">Closing Checks</span>
                             <span class="timestamp" id="closing-progress-label">0/0</span>
                         </div>
 
@@ -287,11 +287,11 @@
         <section class="panel" id="panel-cold-holding">
             <div class="panel-header" onclick="togglePanelCollapse('panel-cold-holding')">
                 <div class="panel-header-left">
-                    <span class="collapse-chevron">▼</span>
+                    <span class="collapse-chevron">v</span>
                     <h2>Cold Holding Audit Log</h2>
                 </div>
                 <div class="panel-header-right">
-                    <span id="cold-summary-badge">Fridge: 4.0°C | Freezer: -18.0°C</span>
+                    <span id="cold-summary-badge">Fridge: 4.0C | Freezer: -18.0C</span>
                 </div>
             </div>
 
@@ -299,28 +299,28 @@
                 <div class="temp-row">
                     <div>
                         <h4 style="font-size:0.95rem;">Dedicated Business Fridge</h4>
-                        <p style="font-size:0.75rem; color:var(--text-muted);">Target: 0.0°C to 5.0°C</p>
+                        <p style="font-size:0.75rem; color:var(--text-muted);">Target: 0.0C to 5.0C</p>
                     </div>
                     <div class="temp-controls">
                         <button class="btn-temp" onclick="adjustTemp('fridge', -0.5)">-</button>
-                        <div class="temp-display" id="fridge-val">4.0°C</div>
+                        <div class="temp-display" id="fridge-val">4.0C</div>
                         <button class="btn-temp" onclick="adjustTemp('fridge', 0.5)">+</button>
                         <button class="btn-action" onclick="logTempEntry('fridge')">Log Temp & Audit</button>
                     </div>
                 </div>
                 <div class="deviation-panel" id="fridge-deviation">
-                    <p style="font-size:0.8rem; color:var(--alert-amber); margin-bottom:5px;">⚠️ DEVIATION (>5.0°C) - Mandatory Action Log Required:</p>
+                    <p style="font-size:0.8rem; color:var(--alert-amber); margin-bottom:5px;">DEVIATION (>5.0C) - Mandatory Action Log Required:</p>
                     <textarea id="fridge-action" placeholder="Logged action taken..."></textarea>
                 </div>
 
                 <div class="temp-row">
                     <div>
                         <h4 style="font-size:0.95rem;">Dedicated Business Freezer</h4>
-                        <p style="font-size:0.75rem; color:var(--text-muted);">Target: Below -18.0°C</p>
+                        <p style="font-size:0.75rem; color:var(--text-muted);">Target: Below -18.0C</p>
                     </div>
                     <div class="temp-controls">
                         <button class="btn-temp" onclick="adjustTemp('freezer', -1)">-</button>
-                        <div class="temp-display" id="freezer-val">-18.0°C</div>
+                        <div class="temp-display" id="freezer-val">-18.0C</div>
                         <button class="btn-temp" onclick="adjustTemp('freezer', 1)">+</button>
                         <button class="btn-action" onclick="logTempEntry('freezer')">Log Temp & Audit</button>
                     </div>
@@ -332,7 +332,7 @@
         <section class="panel" id="panel-timers">
             <div class="panel-header" onclick="togglePanelCollapse('panel-timers')">
                 <div class="panel-header-left">
-                    <span class="collapse-chevron">▼</span>
+                    <span class="collapse-chevron">v</span>
                     <h2>Interval Timers & Automated Resets</h2>
                 </div>
                 <div class="panel-header-right">
@@ -387,7 +387,7 @@
         <section class="panel" id="panel-opened-goods">
             <div class="panel-header" onclick="togglePanelCollapse('panel-opened-goods')">
                 <div class="panel-header-left">
-                    <span class="collapse-chevron">▼</span>
+                    <span class="collapse-chevron">v</span>
                     <h2>Active Opened Pantry Goods</h2>
                 </div>
                 <div class="panel-header-right">
@@ -401,7 +401,7 @@
                     <div class="add-task-row">
                         <input type="text" id="barcode-input" class="add-task-input" placeholder="Scan Barcode (EAN) or Type Name..." style="flex-grow:2;">
                         <button class="btn-action" onclick="fetchAndReviewProduct()">Scan & Review</button>
-                        <button class="btn-secondary" id="btn-cam-toggle" onclick="toggleCameraScanner()">📷 Camera</button>
+                        <button class="btn-secondary" id="btn-cam-toggle" onclick="toggleCameraScanner()">Camera</button>
                     </div>
                     <div id="camera-scanner-view"></div>
                 </div>
@@ -428,7 +428,7 @@
         <section class="panel" id="panel-batch-prep">
             <div class="panel-header" onclick="togglePanelCollapse('panel-batch-prep')">
                 <div class="panel-header-left">
-                    <span class="collapse-chevron">▼</span>
+                    <span class="collapse-chevron">v</span>
                     <h2>Batch Cooking & Component Prep</h2>
                 </div>
                 <div class="panel-header-right">
@@ -485,7 +485,7 @@
         <section class="panel panel-full" id="panel-final-label" style="border: 2px solid var(--copper);">
             <div class="panel-header" onclick="togglePanelCollapse('panel-final-label')">
                 <div class="panel-header-left">
-                    <span class="collapse-chevron">▼</span>
+                    <span class="collapse-chevron">v</span>
                     <h2>Final Product & Box Label Generator (6x4 Thermal)</h2>
                 </div>
                 <div class="panel-header-right">
@@ -622,7 +622,7 @@
                 
                 <div style="font-size: 0.75rem; display: flex; flex-direction: column; gap: 3px; margin-bottom: 8px;">
                     <div><strong>Packed Date:</strong> <span id="preview-packed-date">---</span>  |  <strong>Use By:</strong> <span id="preview-expiry-date" style="font-size: 0.85rem; font-weight: bold;">---</span></div>
-                    <div><strong>Storage:</strong> Keep refrigerated below 5°C.</div>
+                    <div><strong>Storage:</strong> Keep refrigerated below 5C.</div>
                 </div>
 
                 <div style="background: #f0f0f0; border: 1px solid #000; padding: 6px; border-radius: 4px; margin-bottom: 6px;">
@@ -637,7 +637,7 @@
 
             <div class="no-print" style="display: flex; justify-content: flex-end; gap: 8px; border-top: 1px solid #ccc; padding-top: 8px;">
                 <button class="btn-secondary" onclick="closeLabelModal()" style="padding: 6px 12px; font-size:0.75rem;">Cancel</button>
-                <button class="btn-action" onclick="printThermalLabel()" style="padding: 6px 16px; font-size:0.75rem;">🖨️ Print 6x4 Label</button>
+                <button class="btn-action" onclick="printThermalLabel()" style="padding: 6px 16px; font-size:0.75rem;">Print 6x4 Label</button>
             </div>
         </div>
     </div>
@@ -646,7 +646,6 @@
     <div class="modal-overlay" id="safety-lockout-modal" style="display: none; z-index: 9999; background: rgba(0,0,0,0.95);">
         <div class="modal-card" style="border-color: var(--alert-red); max-width: 550px;">
             <div style="display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px;">
-                <span style="font-size: 1.5rem;">🚨</span>
                 <h3 style="color: var(--alert-red); margin:0;">CRITICAL FOOD SAFETY DEVIATION</h3>
             </div>
             
@@ -703,7 +702,7 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
-        enableIndexedDbPersistence(db, { synchronizeTabs: true }).catch(() => {});
+        enableIndexedDbPersistence(db, { synchronizeTabs: true }).catch(function () {});
 
         window.db = db;
         window.collection = collection;
@@ -722,37 +721,41 @@
             checklistTasks: collection(db, "checklistTasks")
         };
 
-        onSnapshot(query(window.dbCollections.routineLogs, orderBy("timestamp", "desc")), (snapshot) => {
-            state.routineAuditLog = snapshot.docs.map(d => d.data());
-            renderRoutineLogsTable();
+        onSnapshot(query(window.dbCollections.routineLogs, orderBy("timestamp", "desc")), function (snapshot) {
+            if (!window.state) return;
+            window.state.routineAuditLog = snapshot.docs.map(function (d) { return d.data(); });
+            if (window.renderRoutineLogsTable) window.renderRoutineLogsTable();
         });
 
-        onSnapshot(query(window.dbCollections.openedIngredients, orderBy("timestamp", "desc")), (snapshot) => {
-            state.openedIngredients = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-            const badge = document.getElementById('opened-count-badge');
-            if (badge) badge.innerText = `${state.openedIngredients.length} items`;
-            renderPantryLog();
-            renderLabelCheckboxes(state.openedIngredients, 'opened');
-            renderBatchIngredientCheckboxes(state.openedIngredients);
+        onSnapshot(query(window.dbCollections.openedIngredients, orderBy("timestamp", "desc")), function (snapshot) {
+            if (!window.state) return;
+            window.state.openedIngredients = snapshot.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
+            const badge = document.getElementById("opened-count-badge");
+            if (badge) badge.innerText = window.state.openedIngredients.length + " items";
+            if (window.renderPantryLog) window.renderPantryLog();
+            if (window.renderLabelCheckboxes) window.renderLabelCheckboxes(window.state.openedIngredients, "opened");
+            if (window.renderBatchIngredientCheckboxes) window.renderBatchIngredientCheckboxes(window.state.openedIngredients);
         });
 
-        onSnapshot(query(window.dbCollections.batchPrep, orderBy("timestamp", "desc")), (snapshot) => {
-            state.batches = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-            const badge = document.getElementById('batch-count-badge');
-            if (badge) badge.innerText = `${state.batches.length} batches`;
-            renderBatchTable();
-            renderLabelCheckboxes(state.batches, 'batch');
+        onSnapshot(query(window.dbCollections.batchPrep, orderBy("timestamp", "desc")), function (snapshot) {
+            if (!window.state) return;
+            window.state.batches = snapshot.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
+            const badge = document.getElementById("batch-count-badge");
+            if (badge) badge.innerText = window.state.batches.length + " batches";
+            if (window.renderBatchTable) window.renderBatchTable();
+            if (window.renderLabelCheckboxes) window.renderLabelCheckboxes(window.state.batches, "batch");
         });
 
-        onSnapshot(window.dbCollections.checklistTasks, async (snapshot) => {
+        onSnapshot(window.dbCollections.checklistTasks, async function (snapshot) {
+            if (!window.state) return;
             if (snapshot.empty) {
-                await seedDefaultChecklistTasks();
+                if (window.seedDefaultChecklistTasks) await window.seedDefaultChecklistTasks();
                 return;
             }
-            const tasks = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-            state.openingTasks = tasks.filter(t => t.category === 'opening').sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
-            state.closingTasks = tasks.filter(t => t.category === 'closing').sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
-            renderBothChecklists();
+            const tasks = snapshot.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
+            window.state.openingTasks = tasks.filter(function (t) { return t.category === "opening"; }).sort(function (a, b) { return (a.order || 99) - (b.order || 99); });
+            window.state.closingTasks = tasks.filter(function (t) { return t.category === "closing"; }).sort(function (a, b) { return (a.order || 99) - (b.order || 99); });
+            if (window.renderBothChecklists) window.renderBothChecklists();
         });
     </script>
 
@@ -772,10 +775,10 @@
         const DEFAULT_OPENING_TASKS = [
             "Clear family items and personal belongings out of production spaces.",
             "Verify absolute pet isolation from kitchen and food storage zones.",
-            "Disinfect primary food contact surfaces & equipment (BS EN 1276).",
-            "Verify clean chef whites/apron put on & hair tied back/covered.",
-            "Handwashing sink stocked with warm water, anti-bacterial soap, & paper towels.",
-            "Fridge & freezer operating within target temp ranges (Fridge <5°C, Freezer <-18°C).",
+            "Disinfect primary food contact surfaces and equipment (BS EN 1276).",
+            "Verify clean chef whites/apron put on and hair tied back/covered.",
+            "Handwashing sink stocked with warm water, anti-bacterial soap, and paper towels.",
+            "Fridge and freezer operating within target temp ranges (Fridge <5C, Freezer <-18C).",
             "Verify clean mixing bowls, pans, and staging gear ready."
         ];
 
@@ -789,7 +792,7 @@
 
         let modalSelectedAllergens = new Set();
         let html5QrCode = null;
-        let activeExpiryMode = 'days';
+        let activeExpiryMode = "days";
         let activeStaff = "Primary Baker";
         let activeLockoutContext = null;
         let editingScheduleTaskId = null;
@@ -800,8 +803,12 @@
             mode: "STANDARD",
             fridgeTemp: 4.0, 
             freezerTemp: -18.0,
-            openingTasks: DEFAULT_OPENING_TASKS.map((text, i) => ({ id: `local-open-${i}`, category: 'opening', text, frequency: 'everyday', anchorDate: '', checked: false, order: i })),
-            closingTasks: DEFAULT_CLOSING_TASKS.map((text, i) => ({ id: `local-close-${i}`, category: 'closing', text, frequency: 'everyday', anchorDate: '', checked: false, order: i })),
+            openingTasks: DEFAULT_OPENING_TASKS.map(function (text, i) {
+                return { id: "local-open-" + i, category: "opening", text: text, frequency: "everyday", anchorDate: "", checked: false, order: i };
+            }),
+            closingTasks: DEFAULT_CLOSING_TASKS.map(function (text, i) {
+                return { id: "local-close-" + i, category: "closing", text: text, frequency: "everyday", anchorDate: "", checked: false, order: i };
+            }),
             batches: [],
             openedIngredients: [],
             routineAuditLog: [],
@@ -809,96 +816,88 @@
             bakeTimerRunning: false,
             intervals: { fridge: 12, sanitize: 2, waste: 4 }
         };
+        window.state = state;
 
         function escapeHtml(str) {
-            return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&','<':'<','>':'>','"':'"',"'":''' }[m]));
+            return String(str || "").replace(/[&<>"']/g, function (m) {
+                return { "&": "&", "<": "<", ">": ">", "\"": """, "'": "'" }[m];
+            });
         }
 
         function togglePanelCollapse(panelId) {
             const panel = document.getElementById(panelId);
-            if (panel) panel.classList.toggle('collapsed');
+            if (panel) panel.classList.toggle("collapsed");
         }
 
         function getTodayISO() {
             const now = new Date();
             const y = now.getFullYear();
-            const m = String(now.getMonth() + 1).padStart(2, '0');
-            const d = String(now.getDate()).padStart(2, '0');
-            return `${y}-${m}-${d}`;
+            const m = String(now.getMonth() + 1).padStart(2, "0");
+            const d = String(now.getDate()).padStart(2, "0");
+            return y + "-" + m + "-" + d;
         }
 
         function formatISOToGB(isoStr) {
-            if (!isoStr || !isoStr.includes('-')) return "";
-            const [y, m, d] = isoStr.split('-');
-            return `${d}/${m}/${y}`;
+            if (!isoStr || isoStr.indexOf("-") === -1) return "";
+            const parts = isoStr.split("-");
+            return parts[2] + "/" + parts[1] + "/" + parts[0];
         }
 
         function parseLocalDate(isoStr) {
-            if (!isoStr || !isoStr.includes('-')) return null;
-            const [y, m, d] = isoStr.split('-').map(Number);
-            return new Date(y, m - 1, d);
+            if (!isoStr || isoStr.indexOf("-") === -1) return null;
+            const parts = isoStr.split("-").map(Number);
+            return new Date(parts[0], parts[1] - 1, parts[2]);
         }
 
         function isTaskDueToday(task) {
-            const freq = task.frequency || (task.scheduledDate ? 'date' : 'everyday');
-            const anchorStr = task.anchorDate || task.scheduledDate || '';
-            if (freq === 'everyday') return true;
-            if (!anchorStr) return true;
+            const freq = task.frequency || (task.scheduledDate ? "date" : "everyday");
+            const anchorStr = task.anchorDate || task.scheduledDate || "";
+            if (freq === "everyday" || !anchorStr) return true;
 
             const today = new Date();
             const todayMid = new Date(today.getFullYear(), today.getMonth(), today.getDate());
             const anchorMid = parseLocalDate(anchorStr);
             if (!anchorMid) return true;
 
-            if (freq === 'date') {
-                return todayMid.getTime() === anchorMid.getTime();
-            }
-            if (freq === 'weekly') {
+            if (freq === "date") return todayMid.getTime() === anchorMid.getTime();
+            if (freq === "weekly") {
                 const diffDays = Math.floor((todayMid - anchorMid) / 86400000);
                 return diffDays >= 0 && diffDays % 7 === 0;
             }
-            if (freq === 'fortnightly') {
+            if (freq === "fortnightly") {
                 const diffDays = Math.floor((todayMid - anchorMid) / 86400000);
                 return diffDays >= 0 && diffDays % 14 === 0;
             }
-            if (freq === 'monthly') {
+            if (freq === "monthly") {
                 return todayMid.getTime() >= anchorMid.getTime() && todayMid.getDate() === anchorMid.getDate();
             }
             return true;
         }
 
         function getScheduleBadge(task) {
-            const freq = task.frequency || (task.scheduledDate ? 'date' : 'everyday');
-            const anchorStr = task.anchorDate || task.scheduledDate || '';
+            const freq = task.frequency || (task.scheduledDate ? "date" : "everyday");
+            const anchorStr = task.anchorDate || task.scheduledDate || "";
             const gbDate = formatISOToGB(anchorStr);
             const anchorDateObj = parseLocalDate(anchorStr);
 
-            if (freq === 'everyday') {
-                return `<span class="schedule-badge">Everyday</span>`;
+            if (freq === "everyday") return '<span class="schedule-badge">Everyday</span>';
+            if (freq === "date") return '<span class="schedule-badge due-today">' + (gbDate || "Scheduled") + '</span>';
+            if (freq === "weekly") return '<span class="schedule-badge recurring">Weekly (' + gbDate + ')</span>';
+            if (freq === "fortnightly") return '<span class="schedule-badge recurring">Fortnightly / 14d (from ' + gbDate + ')</span>';
+            if (freq === "monthly") {
+                const dayNum = anchorDateObj ? anchorDateObj.getDate() : "";
+                return '<span class="schedule-badge recurring">Monthly (Day ' + dayNum + ')</span>';
             }
-            if (freq === 'date') {
-                return `<span class="schedule-badge due-today">📅 ${gbDate || 'Scheduled'}</span>`;
-            }
-            if (freq === 'weekly') {
-                return `<span class="schedule-badge recurring">🔁 Weekly (${gbDate})</span>`;
-            }
-            if (freq === 'fortnightly') {
-                return `<span class="schedule-badge recurring">🔁 Fortnightly / 14d (from ${gbDate})</span>`;
-            }
-            if (freq === 'monthly') {
-                const dayNum = anchorDateObj ? anchorDateObj.getDate() : '';
-                return `<span class="schedule-badge recurring">🔁 Monthly (Day ${dayNum})</span>`;
-            }
-            return `<span class="schedule-badge">Everyday</span>`;
+            return '<span class="schedule-badge">Everyday</span>';
         }
 
         function toggleInlineDateInput(category) {
-            const freq = document.getElementById(`new-${category}-freq`).value;
-            const dateInput = document.getElementById(`new-${category}-date`);
-            if (freq === 'everyday') {
-                dateInput.style.display = 'none';
+            const freq = document.getElementById("new-" + category + "-freq").value;
+            const dateInput = document.getElementById("new-" + category + "-date");
+            if (freq === "everyday") {
+                dateInput.style.display = "none";
             } else {
-                dateInput.style.display = 'inline-block';
+                dateInput.style.display = "inline-block";
                 if (!dateInput.value) dateInput.value = getTodayISO();
             }
         }
@@ -906,18 +905,19 @@
         async function seedDefaultChecklistTasks() {
             if (!window.db || !window.dbCollections) return;
             const promises = [];
-            DEFAULT_OPENING_TASKS.forEach((text, idx) => {
+            DEFAULT_OPENING_TASKS.forEach(function (text, idx) {
                 promises.push(window.addDoc(window.dbCollections.checklistTasks, {
-                    category: 'opening', text, frequency: 'everyday', anchorDate: '', checked: false, order: idx
+                    category: "opening", text: text, frequency: "everyday", anchorDate: "", checked: false, order: idx
                 }));
             });
-            DEFAULT_CLOSING_TASKS.forEach((text, idx) => {
+            DEFAULT_CLOSING_TASKS.forEach(function (text, idx) {
                 promises.push(window.addDoc(window.dbCollections.checklistTasks, {
-                    category: 'closing', text, frequency: 'everyday', anchorDate: '', checked: false, order: idx
+                    category: "closing", text: text, frequency: "everyday", anchorDate: "", checked: false, order: idx
                 }));
             });
             await Promise.all(promises);
         }
+        window.seedDefaultChecklistTasks = seedDefaultChecklistTasks;
 
         function renderChecklistColumn(tasks, containerId, progressId) {
             const container = document.getElementById(containerId);
@@ -925,69 +925,73 @@
             if (!container) return;
 
             const dueTodayTasks = tasks.filter(isTaskDueToday);
-            const upcomingTasks = tasks.filter(t => !isTaskDueToday(t));
+            const upcomingTasks = tasks.filter(function (t) { return !isTaskDueToday(t); });
+            const checkedCount = dueTodayTasks.filter(function (t) { return t.checked; }).length;
+            if (progressEl) progressEl.innerText = checkedCount + "/" + dueTodayTasks.length + " due today";
 
-            const checkedCount = dueTodayTasks.filter(t => t.checked).length;
-            if (progressEl) progressEl.innerText = `${checkedCount}/${dueTodayTasks.length} due today`;
-
-            let html = '';
+            let html = "";
             if (!dueTodayTasks.length) {
-                html += `<div style="font-size:0.8rem; color:var(--text-muted); padding:8px;">No tasks scheduled for today.</div>`;
+                html += '<div style="font-size:0.8rem; color:var(--text-muted); padding:8px;">No tasks scheduled for today.</div>';
             } else {
-                html += dueTodayTasks.map(task => `
-                    <div class="checklist-item ${task.checked ? 'checked' : ''}">
-                        <div class="checklist-main-click" onclick="toggleChecklistTask('${task.id}', ${!task.checked})">
-                            <div class="checkbox-mock"></div>
-                            <div class="task-content">
-                                <div class="task-text">${escapeHtml(task.text)}</div>
-                                <div class="task-meta">${getScheduleBadge(task)}</div>
-                            </div>
-                        </div>
-                        <div class="task-actions">
-                            <button type="button" class="btn-icon" title="Schedule / Repeat" onclick="openScheduleModal('${task.id}')">📅</button>
-                            <button type="button" class="btn-icon danger" title="Remove task" onclick="deleteChecklistTask('${task.id}')">✕</button>
-                        </div>
-                    </div>
-                `).join('');
+                html += dueTodayTasks.map(function (task) {
+                    return (
+                        '<div class="checklist-item ' + (task.checked ? "checked" : "") + '">' +
+                            '<div class="checklist-main-click" onclick="toggleChecklistTask(\'' + task.id + '\', ' + (!task.checked) + ')">' +
+                                '<div class="checkbox-mock"></div>' +
+                                '<div class="task-content">' +
+                                    '<div class="task-text">' + escapeHtml(task.text) + '</div>' +
+                                    '<div class="task-meta">' + getScheduleBadge(task) + '</div>' +
+                                '</div>' +
+                            '</div>' +
+                            '<div class="task-actions">' +
+                                '<button type="button" class="btn-icon" title="Schedule / Repeat" onclick="openScheduleModal(\'' + task.id + '\')">Cal</button>' +
+                                '<button type="button" class="btn-icon danger" title="Remove task" onclick="deleteChecklistTask(\'' + task.id + '\')">X</button>' +
+                            '</div>' +
+                        '</div>'
+                    );
+                }).join("");
             }
 
             if (upcomingTasks.length) {
-                html += `<div style="margin-top:6px; padding-top:6px; border-top:1px dashed var(--border); font-size:0.75rem; color:var(--text-muted);">
-                    <strong style="display:block; margin-bottom:4px;">Scheduled / Non-Due Tasks (${upcomingTasks.length}):</strong>
-                    ${upcomingTasks.map(t => `
-                        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; padding:5px 6px; background:#121212; border-radius:4px; margin-bottom:4px;">
-                            <span>${escapeHtml(t.text)} ${getScheduleBadge(t)}</span>
-                            <span style="display:flex; gap:4px; flex-shrink:0;">
-                                <button type="button" class="btn-icon" onclick="openScheduleModal('${t.id}')">📅</button>
-                                <button type="button" class="btn-icon danger" onclick="deleteChecklistTask('${t.id}')">✕</button>
-                            </span>
-                        </div>
-                    `).join('')}
-                </div>`;
+                html += '<div style="margin-top:6px; padding-top:6px; border-top:1px dashed var(--border); font-size:0.75rem; color:var(--text-muted);">' +
+                    '<strong style="display:block; margin-bottom:4px;">Scheduled / Non-Due Tasks (' + upcomingTasks.length + '):</strong>' +
+                    upcomingTasks.map(function (t) {
+                        return (
+                            '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; padding:5px 6px; background:#121212; border-radius:4px; margin-bottom:4px;">' +
+                                '<span>' + escapeHtml(t.text) + ' ' + getScheduleBadge(t) + '</span>' +
+                                '<span style="display:flex; gap:4px; flex-shrink:0;">' +
+                                    '<button type="button" class="btn-icon" onclick="openScheduleModal(\'' + t.id + '\')">Cal</button>' +
+                                    '<button type="button" class="btn-icon danger" onclick="deleteChecklistTask(\'' + t.id + '\')">X</button>' +
+                                '</span>' +
+                            '</div>'
+                        );
+                    }).join("") +
+                '</div>';
             }
 
             container.innerHTML = html;
         }
 
         function renderBothChecklists() {
-            renderChecklistColumn(state.openingTasks, 'opening-checklist-list', 'opening-progress-label');
-            renderChecklistColumn(state.closingTasks, 'closing-checklist-list', 'closing-progress-label');
+            renderChecklistColumn(state.openingTasks, "opening-checklist-list", "opening-progress-label");
+            renderChecklistColumn(state.closingTasks, "closing-checklist-list", "closing-progress-label");
             const dueOpen = state.openingTasks.filter(isTaskDueToday);
             const dueClose = state.closingTasks.filter(isTaskDueToday);
-            const doneCount = dueOpen.filter(t => t.checked).length + dueClose.filter(t => t.checked).length;
+            const doneCount = dueOpen.filter(function (t) { return t.checked; }).length + dueClose.filter(function (t) { return t.checked; }).length;
             const totalCount = dueOpen.length + dueClose.length;
-            const badge = document.getElementById('checklist-summary-badge');
-            if (badge) badge.innerText = `${doneCount}/${totalCount} due today complete`;
+            const badge = document.getElementById("checklist-summary-badge");
+            if (badge) badge.innerText = doneCount + "/" + totalCount + " due today complete";
         }
+        window.renderBothChecklists = renderBothChecklists;
 
         async function addChecklistTask(category) {
-            const textInput = document.getElementById(`new-${category}-task`);
-            const freqSelect = document.getElementById(`new-${category}-freq`);
-            const dateInput = document.getElementById(`new-${category}-date`);
+            const textInput = document.getElementById("new-" + category + "-task");
+            const freqSelect = document.getElementById("new-" + category + "-freq");
+            const dateInput = document.getElementById("new-" + category + "-date");
 
             const text = textInput.value.trim();
             const frequency = freqSelect.value;
-            const anchorDate = frequency === 'everyday' ? '' : (dateInput.value || getTodayISO());
+            const anchorDate = frequency === "everyday" ? "" : (dateInput.value || getTodayISO());
 
             if (!text) {
                 alert("Please enter a checklist task.");
@@ -995,10 +999,10 @@
             }
 
             const newTask = {
-                category,
-                text,
-                frequency,
-                anchorDate,
+                category: category,
+                text: text,
+                frequency: frequency,
+                anchorDate: anchorDate,
                 checked: false,
                 order: Date.now()
             };
@@ -1006,20 +1010,20 @@
             if (window.db && window.dbCollections) {
                 await window.addDoc(window.dbCollections.checklistTasks, newTask);
             } else {
-                const localObj = { id: `local-${Date.now()}`, ...newTask };
-                if (category === 'opening') state.openingTasks.push(localObj);
+                const localObj = Object.assign({ id: "local-" + Date.now() }, newTask);
+                if (category === "opening") state.openingTasks.push(localObj);
                 else state.closingTasks.push(localObj);
                 renderBothChecklists();
             }
 
-            textInput.value = '';
-            freqSelect.value = 'everyday';
-            dateInput.value = '';
-            dateInput.style.display = 'none';
+            textInput.value = "";
+            freqSelect.value = "everyday";
+            dateInput.value = "";
+            dateInput.style.display = "none";
         }
 
         async function toggleChecklistTask(taskId, newChecked) {
-            if (window.db && !taskId.startsWith('local-')) {
+            if (window.db && taskId.indexOf("local-") !== 0) {
                 await window.setDoc(window.doc(window.db, "checklistTasks", taskId), { checked: newChecked }, { merge: true });
             } else {
                 const t = findChecklistTask(taskId);
@@ -1030,33 +1034,33 @@
 
         async function deleteChecklistTask(taskId) {
             if (!confirm("Remove this task from the checklist?")) return;
-            if (window.db && !taskId.startsWith('local-')) {
+            if (window.db && taskId.indexOf("local-") !== 0) {
                 await window.deleteDoc(window.doc(window.db, "checklistTasks", taskId));
             } else {
-                state.openingTasks = state.openingTasks.filter(t => t.id !== taskId);
-                state.closingTasks = state.closingTasks.filter(t => t.id !== taskId);
+                state.openingTasks = state.openingTasks.filter(function (t) { return t.id !== taskId; });
+                state.closingTasks = state.closingTasks.filter(function (t) { return t.id !== taskId; });
                 renderBothChecklists();
             }
         }
 
         function findChecklistTask(taskId) {
-            return [...state.openingTasks, ...state.closingTasks].find(t => t.id === taskId) || null;
+            return state.openingTasks.concat(state.closingTasks).find(function (t) { return t.id === taskId; }) || null;
         }
 
         function toggleModalScheduleDate() {
-            const freq = document.getElementById('schedule-freq-select').value;
-            const group = document.getElementById('schedule-date-group');
-            const label = document.getElementById('schedule-date-label');
-            const dateInput = document.getElementById('schedule-date-input');
+            const freq = document.getElementById("schedule-freq-select").value;
+            const group = document.getElementById("schedule-date-group");
+            const label = document.getElementById("schedule-date-label");
+            const dateInput = document.getElementById("schedule-date-input");
 
-            if (freq === 'everyday') {
-                group.style.display = 'none';
+            if (freq === "everyday") {
+                group.style.display = "none";
             } else {
-                group.style.display = 'flex';
+                group.style.display = "flex";
                 if (!dateInput.value) dateInput.value = getTodayISO();
-                if (freq === 'date') label.innerText = "Scheduled Date";
-                else if (freq === 'fortnightly') label.innerText = "Fortnightly Start / Anchor Date (Every 14 Days)";
-                else if (freq === 'monthly') label.innerText = "Monthly Anchor Date (Repeats on This Day of Month)";
+                if (freq === "date") label.innerText = "Scheduled Date";
+                else if (freq === "fortnightly") label.innerText = "Fortnightly Start / Anchor Date (Every 14 Days)";
+                else if (freq === "monthly") label.innerText = "Monthly Anchor Date (Repeats on This Day of Month)";
                 else label.innerText = "Weekly Start / Anchor Date (Every 7 Days)";
             }
         }
@@ -1065,22 +1069,22 @@
             const task = findChecklistTask(taskId);
             if (!task) return;
             editingScheduleTaskId = taskId;
-            document.getElementById('schedule-task-preview').innerText = task.text;
-            const currentFreq = task.frequency || (task.scheduledDate ? 'date' : 'everyday');
-            document.getElementById('schedule-freq-select').value = currentFreq;
-            document.getElementById('schedule-date-input').value = task.anchorDate || task.scheduledDate || getTodayISO();
+            document.getElementById("schedule-task-preview").innerText = task.text;
+            const currentFreq = task.frequency || (task.scheduledDate ? "date" : "everyday");
+            document.getElementById("schedule-freq-select").value = currentFreq;
+            document.getElementById("schedule-date-input").value = task.anchorDate || task.scheduledDate || getTodayISO();
             toggleModalScheduleDate();
-            document.getElementById('schedule-task-modal').style.display = 'flex';
+            document.getElementById("schedule-task-modal").style.display = "flex";
         }
 
         function closeScheduleModal() {
             editingScheduleTaskId = null;
-            document.getElementById('schedule-task-modal').style.display = 'none';
+            document.getElementById("schedule-task-modal").style.display = "none";
         }
 
         async function applyScheduleUpdate(taskId, frequency, anchorDate) {
-            if (window.db && !taskId.startsWith('local-')) {
-                await window.setDoc(window.doc(window.db, "checklistTasks", taskId), { frequency, anchorDate }, { merge: true });
+            if (window.db && taskId.indexOf("local-") !== 0) {
+                await window.setDoc(window.doc(window.db, "checklistTasks", taskId), { frequency: frequency, anchorDate: anchorDate }, { merge: true });
             } else {
                 const t = findChecklistTask(taskId);
                 if (t) {
@@ -1093,37 +1097,37 @@
 
         async function saveTaskSchedule() {
             if (!editingScheduleTaskId) return;
-            const freq = document.getElementById('schedule-freq-select').value;
-            const dateVal = freq === 'everyday' ? '' : (document.getElementById('schedule-date-input').value || getTodayISO());
+            const freq = document.getElementById("schedule-freq-select").value;
+            const dateVal = freq === "everyday" ? "" : (document.getElementById("schedule-date-input").value || getTodayISO());
             await applyScheduleUpdate(editingScheduleTaskId, freq, dateVal);
             closeScheduleModal();
         }
 
         async function resetTaskToEveryday() {
             if (!editingScheduleTaskId) return;
-            await applyScheduleUpdate(editingScheduleTaskId, 'everyday', '');
+            await applyScheduleUpdate(editingScheduleTaskId, "everyday", "");
             closeScheduleModal();
         }
 
         async function connectBluetoothPrinter() {
-            const statusElem = document.getElementById('bt-status');
+            const statusElem = document.getElementById("bt-status");
             if (!navigator.bluetooth) {
-                alert("Web Bluetooth isn't supported in this browser; use the 6x4 label preview print dialog.");
+                alert("Web Bluetooth is not supported in this browser; use the 6x4 label preview print dialog.");
                 return;
             }
             try {
                 statusElem.innerText = "Searching...";
                 bluetoothDevice = await navigator.bluetooth.requestDevice({
                     filters: [
-                        { namePrefix: 'RW403B' },
-                        { namePrefix: 'MUNBYN' },
-                        { namePrefix: 'Printer' }
+                        { namePrefix: "RW403B" },
+                        { namePrefix: "MUNBYN" },
+                        { namePrefix: "Printer" }
                     ],
-                    optionalServices: ['000018f0-0000-1000-8000-00805f9b34fb', '49535343-fe7d-4ae5-8fa9-9fafd205e455']
+                    optionalServices: ["000018f0-0000-1000-8000-00805f9b34fb", "49535343-fe7d-4ae5-8fa9-9fafd205e455"]
                 });
                 const server = await bluetoothDevice.gatt.connect();
-                const service = await server.getPrimaryService('000018f0-0000-1000-8000-00805f9b34fb');
-                gattCharacteristic = await service.getCharacteristic('00002af1-0000-1000-8000-00805f9b34fb');
+                const service = await server.getPrimaryService("000018f0-0000-1000-8000-00805f9b34fb");
+                gattCharacteristic = await service.getCharacteristic("00002af1-0000-1000-8000-00805f9b34fb");
                 statusElem.innerText = "Printer Ready";
                 alert("Connected successfully to Munbyn Printer!");
             } catch (error) {
@@ -1134,47 +1138,48 @@
         }
 
         function printThermalLabel() {
-            document.body.classList.add('printing-label');
+            document.body.classList.add("printing-label");
             window.print();
-            document.body.classList.remove('printing-label');
+            document.body.classList.remove("printing-label");
         }
 
         function updateActiveStaff() {
-            activeStaff = document.getElementById('active-staff-select').value;
+            activeStaff = document.getElementById("active-staff-select").value;
         }
 
         function updateClock() {
             const now = new Date();
-            const timeStr = now.toLocaleTimeString('en-GB', { hour12: false });
-            const dateStr = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-            const clockEl = document.getElementById('clock');
-            const dateEl = document.getElementById('date');
+            const timeStr = now.toLocaleTimeString("en-GB", { hour12: false });
+            const dateStr = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+            const clockEl = document.getElementById("clock");
+            const dateEl = document.getElementById("date");
             if (clockEl) clockEl.textContent = timeStr;
             if (dateEl) dateEl.textContent = dateStr;
         }
 
         function formatSeconds(seconds) {
-            const h = Math.floor(seconds / 3600).toString().padStart(2, '0');
-            const m = Math.floor((seconds % 3600) / 60).toString().padStart(2, '0');
-            const s = (seconds % 60).toString().padStart(2, '0');
-            return `${h}:${m}:${s}`;
+            const s = Math.max(0, Number(seconds) || 0);
+            const h = String(Math.floor(s / 3600)).padStart(2, "0");
+            const m = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+            const rem = String(s % 60).padStart(2, "0");
+            return h + ":" + m + ":" + rem;
         }
 
         function updateTimersDisplay() {
-            document.getElementById('time-fridge').innerText = formatSeconds(state.timers.fridge);
-            document.getElementById('time-sanitize').innerText = formatSeconds(state.timers.sanitize);
-            document.getElementById('time-waste').innerText = formatSeconds(state.timers.waste);
-            document.getElementById('time-bake').innerText = formatSeconds(state.timers.bake);
+            document.getElementById("time-fridge").innerText = formatSeconds(state.timers.fridge);
+            document.getElementById("time-sanitize").innerText = formatSeconds(state.timers.sanitize);
+            document.getElementById("time-waste").innerText = formatSeconds(state.timers.waste);
+            document.getElementById("time-bake").innerText = formatSeconds(state.timers.bake);
 
-            ['fridge', 'sanitize', 'waste'].forEach(key => {
-                const card = document.getElementById(`timer-${key}`);
+            ["fridge", "sanitize", "waste"].forEach(function (key) {
+                const card = document.getElementById("timer-" + key);
                 if (!card) return;
                 if (state.timers[key] <= 0) {
-                    card.classList.add('alarm');
-                    card.classList.remove('active');
+                    card.classList.add("alarm");
+                    card.classList.remove("active");
                 } else {
-                    card.classList.remove('alarm');
-                    card.classList.add('active');
+                    card.classList.remove("alarm");
+                    card.classList.add("active");
                 }
             });
         }
@@ -1187,22 +1192,22 @@
                 state.timers.bake--;
                 if (state.timers.bake === 0) {
                     state.bakeTimerRunning = false;
-                    document.getElementById('btn-bake-toggle').innerText = "Start";
-                    alert("⏰ Bake Timer Complete!");
+                    document.getElementById("btn-bake-toggle").innerText = "Start";
+                    alert("Bake Timer Complete!");
                 }
             }
             updateTimersDisplay();
         }
 
         async function triggerRoutineReset(routineKey) {
-            const labels = { fridge: "Fridge Audit Reset", sanitize: "Sanitisation Routine Reset", waste: "Bin Pull & Sanitise Reset" };
+            const labels = { fridge: "Fridge Audit Reset", sanitize: "Sanitisation Routine Reset", waste: "Bin Pull and Sanitise Reset" };
             const actionName = labels[routineKey] || routineKey;
             state.timers[routineKey] = state.intervals[routineKey] * 3600;
             updateTimersDisplay();
 
             const entry = {
-                timestamp: new Date().toLocaleTimeString('en-GB'),
-                date: new Date().toLocaleDateString('en-GB'),
+                timestamp: new Date().toLocaleTimeString("en-GB"),
+                date: new Date().toLocaleDateString("en-GB"),
                 action: actionName,
                 staff: activeStaff
             };
@@ -1216,24 +1221,27 @@
         }
 
         function renderRoutineLogsTable() {
-            const tbody = document.getElementById('routine-log-body');
+            const tbody = document.getElementById("routine-log-body");
             if (!tbody) return;
             if (!state.routineAuditLog.length) {
-                tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; color:var(--text-muted);">No reset logs recorded yet today.</td></tr>`;
+                tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:var(--text-muted);">No reset logs recorded yet today.</td></tr>';
                 return;
             }
-            tbody.innerHTML = state.routineAuditLog.map(log => `
-                <tr>
-                    <td class="timestamp">${log.timestamp || '---'}</td>
-                    <td>${escapeHtml(log.action || '---')}</td>
-                    <td>${escapeHtml(log.staff || 'Primary Baker')}</td>
-                </tr>
-            `).join('');
+            tbody.innerHTML = state.routineAuditLog.map(function (log) {
+                return (
+                    '<tr>' +
+                        '<td class="timestamp">' + escapeHtml(log.timestamp || "---") + '</td>' +
+                        '<td>' + escapeHtml(log.action || "---") + '</td>' +
+                        '<td>' + escapeHtml(log.staff || "Primary Baker") + '</td>' +
+                    '</tr>'
+                );
+            }).join("");
         }
+        window.renderRoutineLogsTable = renderRoutineLogsTable;
 
         function toggleBakeTimer() {
             state.bakeTimerRunning = !state.bakeTimerRunning;
-            document.getElementById('btn-bake-toggle').innerText = state.bakeTimerRunning ? "Pause" : "Start";
+            document.getElementById("btn-bake-toggle").innerText = state.bakeTimerRunning ? "Pause" : "Start";
         }
 
         function adjustBakeTimer(mins) {
@@ -1242,22 +1250,23 @@
         }
 
         function adjustTemp(type, delta) {
-            if (type === 'fridge') {
+            if (type === "fridge") {
                 state.fridgeTemp = Math.round((state.fridgeTemp + delta) * 10) / 10;
-                document.getElementById('fridge-val').innerText = `${state.fridgeTemp.toFixed(1)}°C`;
-                document.getElementById('fridge-deviation').style.display = state.fridgeTemp > 5.0 ? 'block' : 'none';
+                document.getElementById("fridge-val").innerText = state.fridgeTemp.toFixed(1) + "C";
+                document.getElementById("fridge-deviation").style.display = state.fridgeTemp > 5.0 ? "block" : "none";
             } else {
                 state.freezerTemp = Math.round((state.freezerTemp + delta) * 10) / 10;
-                document.getElementById('freezer-val').innerText = `${state.freezerTemp.toFixed(1)}°C`;
+                document.getElementById("freezer-val").innerText = state.freezerTemp.toFixed(1) + "C";
             }
-            document.getElementById('cold-summary-badge').innerText = `Fridge: ${state.fridgeTemp.toFixed(1)}°C | Freezer: ${state.freezerTemp.toFixed(1)}°C`;
+            document.getElementById("cold-summary-badge").innerText =
+                "Fridge: " + state.fridgeTemp.toFixed(1) + "C | Freezer: " + state.freezerTemp.toFixed(1) + "C";
         }
 
         function validateFridgeTemperature(tempValue, staffName) {
             if (tempValue > 5.0 || tempValue < 0.0) {
                 triggerSafetyLockout({
                     type: "TEMPERATURE_DEVIATION",
-                    description: `Dedicated Business Fridge recorded at ${tempValue}°C (Legal Safe Range: 0.0°C - 5.0°C)`,
+                    description: "Dedicated Business Fridge recorded at " + tempValue + "C (Legal Safe Range: 0.0C - 5.0C)",
                     staff: staffName
                 });
                 return false;
@@ -1266,16 +1275,16 @@
         }
 
         function validateIngredientExpiry(ingredientName, expiryDateStr, staffName) {
-            if (!expiryDateStr || !expiryDateStr.includes('/')) return true;
-            const [day, month, year] = expiryDateStr.split('/');
-            const expiryDate = new Date(`${year}-${month}-${day}`);
+            if (!expiryDateStr || expiryDateStr.indexOf("/") === -1) return true;
+            const parts = expiryDateStr.split("/");
+            const expiryDate = new Date(parts[2] + "-" + parts[1] + "-" + parts[0]);
             const today = new Date();
-            today.setHours(0,0,0,0);
+            today.setHours(0, 0, 0, 0);
 
             if (expiryDate < today) {
                 triggerSafetyLockout({
                     type: "EXPIRED_PRODUCT",
-                    description: `Out-of-Date / Expired Product Detected: "${ingredientName}" (Expired on ${expiryDateStr})`,
+                    description: 'Out-of-Date / Expired Product Detected: "' + ingredientName + '" (Expired on ' + expiryDateStr + ')',
                     staff: staffName
                 });
                 return false;
@@ -1285,22 +1294,22 @@
 
         function triggerSafetyLockout(context) {
             activeLockoutContext = context;
-            document.getElementById('lockout-trigger-desc').value = context.description;
-            document.getElementById('lockout-staff-stamp').value = context.staff;
-            document.getElementById('lockout-corrective-action').value = '';
-            document.getElementById('safety-lockout-modal').style.display = 'flex';
+            document.getElementById("lockout-trigger-desc").value = context.description;
+            document.getElementById("lockout-staff-stamp").value = context.staff;
+            document.getElementById("lockout-corrective-action").value = "";
+            document.getElementById("safety-lockout-modal").style.display = "flex";
         }
 
         async function resolveSafetyLockout() {
-            const actionText = document.getElementById('lockout-corrective-action').value.trim();
+            const actionText = document.getElementById("lockout-corrective-action").value.trim();
             if (!actionText) {
                 alert("EHO Compliance Rule: You must record a corrective action before clearing this safety lockout.");
                 return;
             }
             const logEntry = {
-                timestamp: new Date().toLocaleTimeString('en-GB'),
-                date: new Date().toLocaleDateString('en-GB'),
-                action: `[SAFETY LOCKOUT RESOLVED] ${activeLockoutContext.description} | Action: ${actionText}`,
+                timestamp: new Date().toLocaleTimeString("en-GB"),
+                date: new Date().toLocaleDateString("en-GB"),
+                action: "[SAFETY LOCKOUT RESOLVED] " + activeLockoutContext.description + " | Action: " + actionText,
                 staff: activeLockoutContext.staff
             };
             if (window.db && window.dbCollections) {
@@ -1309,55 +1318,55 @@
                 state.routineAuditLog.unshift(logEntry);
                 renderRoutineLogsTable();
             }
-            document.getElementById('safety-lockout-modal').style.display = 'none';
+            document.getElementById("safety-lockout-modal").style.display = "none";
             activeLockoutContext = null;
             alert("Lockout cleared. Corrective action recorded to EHO audit trail.");
         }
 
         async function logTempEntry(type) {
-            const val = type === 'fridge' ? state.fridgeTemp : state.freezerTemp;
-            if (type === 'fridge' && !validateFridgeTemperature(val, activeStaff)) return;
-            alert(`Logged ${type.toUpperCase()} temperature: ${val}°C (${activeStaff})`);
-            if (type === 'fridge') {
-                document.getElementById('fridge-action').value = '';
-                document.getElementById('fridge-deviation').style.display = 'none';
+            const val = type === "fridge" ? state.fridgeTemp : state.freezerTemp;
+            if (type === "fridge" && !validateFridgeTemperature(val, activeStaff)) return;
+            alert("Logged " + type.toUpperCase() + " temperature: " + val + "C (" + activeStaff + ")");
+            if (type === "fridge") {
+                document.getElementById("fridge-action").value = "";
+                document.getElementById("fridge-deviation").style.display = "none";
             }
         }
 
         function setOperationalMode(mode) {
             state.mode = mode;
-            ['standard', 'peak', 'warm'].forEach(m => {
-                document.getElementById(`mode-${m}`).classList.toggle('active', m.toUpperCase() === mode);
+            ["standard", "peak", "warm"].forEach(function (m) {
+                document.getElementById("mode-" + m).classList.toggle("active", m.toUpperCase() === mode);
             });
         }
 
         function toggleCameraScanner() {
-            const scannerView = document.getElementById('camera-scanner-view');
-            if (scannerView.style.display === 'block') {
-                scannerView.style.display = 'none';
-                if (html5QrCode) html5QrCode.stop().catch(() => {});
+            const scannerView = document.getElementById("camera-scanner-view");
+            if (scannerView.style.display === "block") {
+                scannerView.style.display = "none";
+                if (html5QrCode) html5QrCode.stop().catch(function () {});
             } else {
-                scannerView.style.display = 'block';
+                scannerView.style.display = "block";
                 html5QrCode = new Html5Qrcode("camera-scanner-view");
                 html5QrCode.start(
                     { facingMode: "environment" },
                     { fps: 10, qrbox: { width: 250, height: 100 } },
-                    (decodedText) => {
-                        document.getElementById('barcode-input').value = decodedText;
-                        scannerView.style.display = 'none';
-                        html5QrCode.stop().catch(() => {});
+                    function (decodedText) {
+                        document.getElementById("barcode-input").value = decodedText;
+                        scannerView.style.display = "none";
+                        html5QrCode.stop().catch(function () {});
                         fetchAndReviewProduct();
                     },
-                    () => {}
-                ).catch(() => {
+                    function () {}
+                ).catch(function () {
                     alert("Camera access failed or unavailable.");
-                    scannerView.style.display = 'none';
+                    scannerView.style.display = "none";
                 });
             }
         }
 
         function fetchAndReviewProduct() {
-            const inputVal = document.getElementById('barcode-input').value.trim();
+            const inputVal = document.getElementById("barcode-input").value.trim();
             if (!inputVal) { alert("Please enter a barcode or product name."); return; }
 
             let prodName = inputVal;
@@ -1369,22 +1378,22 @@
                 allergens = BARCODE_DB[inputVal].allergens;
             }
 
-            document.getElementById('modal-name').value = prodName;
-            document.getElementById('modal-code').value = inputVal;
-            document.getElementById('modal-pao-days').value = defaultDays;
+            document.getElementById("modal-name").value = prodName;
+            document.getElementById("modal-code").value = inputVal;
+            document.getElementById("modal-pao-days").value = defaultDays;
             modalSelectedAllergens.clear();
-            allergens.forEach(a => modalSelectedAllergens.add(a));
+            allergens.forEach(function (a) { modalSelectedAllergens.add(a); });
             renderModalAllergenGrid();
-            setExpiryInputMode('days');
-            document.getElementById('product-modal').style.display = 'flex';
+            setExpiryInputMode("days");
+            document.getElementById("product-modal").style.display = "flex";
         }
 
         function renderModalAllergenGrid() {
-            const grid = document.getElementById('modal-allergen-grid');
-            grid.innerHTML = ALLERGEN_LIST.map(allergen => {
+            const grid = document.getElementById("modal-allergen-grid");
+            grid.innerHTML = ALLERGEN_LIST.map(function (allergen) {
                 const isSelected = modalSelectedAllergens.has(allergen);
-                return `<div class="allergen-chip ${isSelected ? 'selected' : ''}" onclick="toggleModalAllergen('${allergen}')">${allergen}</div>`;
-            }).join('');
+                return '<div class="allergen-chip ' + (isSelected ? "selected" : "") + '" onclick="toggleModalAllergen(\'' + allergen + '\')">' + allergen + '</div>';
+            }).join("");
         }
 
         function toggleModalAllergen(allergen) {
@@ -1395,35 +1404,35 @@
 
         function setExpiryInputMode(mode) {
             activeExpiryMode = mode;
-            const isDays = mode === 'days';
-            document.getElementById('btn-mode-days').classList.toggle('active', isDays);
-            document.getElementById('btn-mode-date').classList.toggle('active', !isDays);
-            document.getElementById('container-expiry-days').style.display = isDays ? 'flex' : 'none';
-            document.getElementById('container-expiry-date').style.display = isDays ? 'none' : 'flex';
+            const isDays = mode === "days";
+            document.getElementById("btn-mode-days").classList.toggle("active", isDays);
+            document.getElementById("btn-mode-date").classList.toggle("active", !isDays);
+            document.getElementById("container-expiry-days").style.display = isDays ? "flex" : "none";
+            document.getElementById("container-expiry-date").style.display = isDays ? "none" : "flex";
         }
 
         function setPresetDays(days) {
-            document.getElementById('modal-pao-days').value = days;
+            document.getElementById("modal-pao-days").value = days;
         }
 
-        function closeProductModal() { document.getElementById('product-modal').style.display = 'none'; }
-        function closeLabelModal() { document.getElementById('print-label-modal').style.display = 'none'; }
+        function closeProductModal() { document.getElementById("product-modal").style.display = "none"; }
+        function closeLabelModal() { document.getElementById("print-label-modal").style.display = "none"; }
 
         async function saveProductFromModal() {
-            const name = document.getElementById('modal-name').value.trim();
-            const code = document.getElementById('modal-code').value.trim();
+            const name = document.getElementById("modal-name").value.trim();
+            const code = document.getElementById("modal-code").value.trim();
             if (!name) { alert("Product name is required."); return; }
 
             let expiryStr = "";
-            if (activeExpiryMode === 'days') {
-                const days = parseInt(document.getElementById('modal-pao-days').value) || 14;
+            if (activeExpiryMode === "days") {
+                const days = parseInt(document.getElementById("modal-pao-days").value, 10) || 14;
                 const expDate = new Date();
                 expDate.setDate(expDate.getDate() + days);
-                expiryStr = expDate.toLocaleDateString('en-GB');
+                expiryStr = expDate.toLocaleDateString("en-GB");
             } else {
-                const dateVal = document.getElementById('modal-pao-date').value;
+                const dateVal = document.getElementById("modal-pao-date").value;
                 if (!dateVal) { alert("Please select a valid expiry date."); return; }
-                expiryStr = new Date(dateVal).toLocaleDateString('en-GB');
+                expiryStr = new Date(dateVal).toLocaleDateString("en-GB");
             }
 
             if (!validateIngredientExpiry(name, expiryStr, activeStaff)) {
@@ -1432,77 +1441,83 @@
             }
 
             const payload = {
-                name,
+                name: name,
                 barcode: code || "MANUAL",
                 allergens: Array.from(modalSelectedAllergens),
                 expiryDate: expiryStr,
-                timestamp: new Date().toLocaleDateString('en-GB'),
+                timestamp: new Date().toLocaleDateString("en-GB"),
                 staff: activeStaff
             };
 
             if (window.db && window.dbCollections) {
                 await window.addDoc(window.dbCollections.openedIngredients, payload);
             } else {
-                state.openedIngredients.unshift({ id: `local-open-${Date.now()}`, ...payload });
+                state.openedIngredients.unshift(Object.assign({ id: "local-open-" + Date.now() }, payload));
                 renderPantryLog();
-                renderLabelCheckboxes(state.openedIngredients, 'opened');
+                renderLabelCheckboxes(state.openedIngredients, "opened");
                 renderBatchIngredientCheckboxes(state.openedIngredients);
             }
 
-            document.getElementById('barcode-input').value = '';
+            document.getElementById("barcode-input").value = "";
             closeProductModal();
         }
 
         function renderPantryLog() {
-            const tbody = document.getElementById('pantry-log-body');
+            const tbody = document.getElementById("pantry-log-body");
             if (!tbody) return;
             if (!state.openedIngredients.length) {
-                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:20px;">No active opened goods.</td></tr>`;
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:20px;">No active opened goods.</td></tr>';
                 return;
             }
-            tbody.innerHTML = state.openedIngredients.map(item => {
-                const allergenTags = (item.allergens || []).map(a => `<span class="ingredient-tag">${escapeHtml(a)}</span>`).join(' ') || '<span style="color:#666;">None</span>';
-                return `
-                    <tr>
-                        <td class="timestamp">${item.timestamp || '---'}</td>
-                        <td><strong>${escapeHtml(item.name)}</strong></td>
-                        <td>${allergenTags}</td>
-                        <td style="color: var(--success); font-weight: bold; font-variant-numeric: tabular-nums;">${item.expiryDate}</td>
-                        <td>${escapeHtml(item.staff || 'Primary Baker')}</td>
-                        <td><button class="btn-print" onclick="deleteRecord('openedIngredients', '${item.id}')" style="background:#444;">🗑️ Clear</button></td>
-                    </tr>
-                `;
-            }).join('');
+            tbody.innerHTML = state.openedIngredients.map(function (item) {
+                const allergenTags = (item.allergens || []).map(function (a) {
+                    return '<span class="ingredient-tag">' + escapeHtml(a) + '</span>';
+                }).join(" ") || '<span style="color:#666;">None</span>';
+                return (
+                    '<tr>' +
+                        '<td class="timestamp">' + escapeHtml(item.timestamp || "---") + '</td>' +
+                        '<td><strong>' + escapeHtml(item.name) + '</strong></td>' +
+                        '<td>' + allergenTags + '</td>' +
+                        '<td style="color: var(--success); font-weight: bold; font-variant-numeric: tabular-nums;">' + escapeHtml(item.expiryDate) + '</td>' +
+                        '<td>' + escapeHtml(item.staff || "Primary Baker") + '</td>' +
+                        '<td><button class="btn-print" onclick="deleteRecord(\'openedIngredients\', \'' + item.id + '\')" style="background:#444;">Clear</button></td>' +
+                    '</tr>'
+                );
+            }).join("");
         }
+        window.renderPantryLog = renderPantryLog;
 
         function renderBatchIngredientCheckboxes(items) {
-            const container = document.getElementById('batch-ingredient-checkboxes');
+            const container = document.getElementById("batch-ingredient-checkboxes");
             if (!container) return;
             if (!items.length) {
-                container.innerHTML = `<span style="color:var(--text-muted);">No opened goods available.</span>`;
+                container.innerHTML = '<span style="color:var(--text-muted);">No opened goods available.</span>';
                 return;
             }
-            container.innerHTML = items.map(item => `
-                <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
-                    <input type="checkbox" class="batch-ing-chk" data-name="${escapeHtml(item.name)}" data-allergens='${JSON.stringify(item.allergens || [])}'>
-                    <span>${escapeHtml(item.name)} <small style="color:var(--text-muted);">(${item.expiryDate})</small></span>
-                </label>
-            `).join('');
+            container.innerHTML = items.map(function (item) {
+                return (
+                    '<label style="display:flex; align-items:center; gap:6px; cursor:pointer;">' +
+                        '<input type="checkbox" class="batch-ing-chk" data-name="' + escapeHtml(item.name) + '" data-allergens=\'' + JSON.stringify(item.allergens || []) + '\'>' +
+                        '<span>' + escapeHtml(item.name) + ' <small style="color:var(--text-muted);">(' + escapeHtml(item.expiryDate) + ')</small></span>' +
+                    '</label>'
+                );
+            }).join("");
         }
+        window.renderBatchIngredientCheckboxes = renderBatchIngredientCheckboxes;
 
         async function logNewBatch() {
-            const name = document.getElementById('batch-name-input').value.trim();
-            const days = parseInt(document.getElementById('batch-shelf-days').value) || 7;
+            const name = document.getElementById("batch-name-input").value.trim();
+            const days = parseInt(document.getElementById("batch-shelf-days").value, 10) || 7;
             if (!name) { alert("Please enter batch description."); return; }
 
-            const checkedIngs = document.querySelectorAll('.batch-ing-chk:checked');
+            const checkedIngs = document.querySelectorAll(".batch-ing-chk:checked");
             let usedIngredients = [];
             let batchAllergens = new Set();
 
-            checkedIngs.forEach(chk => {
-                usedIngredients.push(chk.getAttribute('data-name'));
-                const algs = JSON.parse(chk.getAttribute('data-allergens') || '[]');
-                algs.forEach(a => batchAllergens.add(a));
+            checkedIngs.forEach(function (chk) {
+                usedIngredients.push(chk.getAttribute("data-name"));
+                const algs = JSON.parse(chk.getAttribute("data-allergens") || "[]");
+                algs.forEach(function (a) { batchAllergens.add(a); });
             });
 
             const now = new Date();
@@ -1510,118 +1525,123 @@
             exp.setDate(now.getDate() + days);
 
             const payload = {
-                name,
-                usedIngredients: usedIngredients.length ? usedIngredients : ['None specified'],
+                name: name,
+                usedIngredients: usedIngredients.length ? usedIngredients : ["None specified"],
                 allergens: Array.from(batchAllergens),
-                expiryDate: exp.toLocaleDateString('en-GB'),
-                timestamp: now.toLocaleDateString('en-GB'),
+                expiryDate: exp.toLocaleDateString("en-GB"),
+                timestamp: now.toLocaleDateString("en-GB"),
                 staff: activeStaff
             };
 
             if (window.db && window.dbCollections) {
                 await window.addDoc(window.dbCollections.batchPrep, payload);
             } else {
-                state.batches.unshift({ id: `local-batch-${Date.now()}`, ...payload });
+                state.batches.unshift(Object.assign({ id: "local-batch-" + Date.now() }, payload));
                 renderBatchTable();
-                renderLabelCheckboxes(state.batches, 'batch');
+                renderLabelCheckboxes(state.batches, "batch");
             }
 
-            document.getElementById('batch-name-input').value = "";
-            document.querySelectorAll('.batch-ing-chk').forEach(c => c.checked = false);
+            document.getElementById("batch-name-input").value = "";
+            document.querySelectorAll(".batch-ing-chk").forEach(function (c) { c.checked = false; });
         }
 
         function renderBatchTable() {
-            const tbody = document.getElementById('batch-ledger-body');
+            const tbody = document.getElementById("batch-ledger-body");
             if (!tbody) return;
             if (!state.batches.length) {
-                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:20px;">No active batches recorded.</td></tr>`;
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:20px;">No active batches recorded.</td></tr>';
                 return;
             }
-            tbody.innerHTML = state.batches.map(item => {
-                const usedHtml = (item.usedIngredients || []).map(i => `<span class="ingredient-tag">${escapeHtml(i)}</span>`).join(' ') || '<span style="color:#666;">None</span>';
-                return `
-                    <tr>
-                        <td class="timestamp" style="font-variant-numeric:tabular-nums;">${item.timestamp}</td>
-                        <td style="font-weight:600;">${escapeHtml(item.name)}</td>
-                        <td>${usedHtml}</td>
-                        <td style="color:var(--success); font-weight:bold; font-variant-numeric:tabular-nums;">${item.expiryDate}</td>
-                        <td>${escapeHtml(item.staff || 'Primary Baker')}</td>
-                        <td><button class="btn-print" onclick="deleteRecord('batchPrep', '${item.id}')" style="background:#444;">🗑️ Clear</button></td>
-                    </tr>
-                `;
-            }).join('');
+            tbody.innerHTML = state.batches.map(function (item) {
+                const usedHtml = (item.usedIngredients || []).map(function (i) {
+                    return '<span class="ingredient-tag">' + escapeHtml(i) + '</span>';
+                }).join(" ") || '<span style="color:#666;">None</span>';
+                return (
+                    '<tr>' +
+                        '<td class="timestamp" style="font-variant-numeric:tabular-nums;">' + escapeHtml(item.timestamp) + '</td>' +
+                        '<td style="font-weight:600;">' + escapeHtml(item.name) + '</td>' +
+                        '<td>' + usedHtml + '</td>' +
+                        '<td style="color:var(--success); font-weight:bold; font-variant-numeric:tabular-nums;">' + escapeHtml(item.expiryDate) + '</td>' +
+                        '<td>' + escapeHtml(item.staff || "Primary Baker") + '</td>' +
+                        '<td><button class="btn-print" onclick="deleteRecord(\'batchPrep\', \'' + item.id + '\')" style="background:#444;">Clear</button></td>' +
+                    '</tr>'
+                );
+            }).join("");
         }
+        window.renderBatchTable = renderBatchTable;
 
         function renderLabelCheckboxes(items, type) {
-            const containerId = type === 'opened' ? 'label-opened-checkboxes' : 'label-batch-checkboxes';
+            const containerId = type === "opened" ? "label-opened-checkboxes" : "label-batch-checkboxes";
             const container = document.getElementById(containerId);
             if (!container) return;
             if (!items.length) {
-                container.innerHTML = `<span style="color:var(--text-muted);">None available.</span>`;
+                container.innerHTML = '<span style="color:var(--text-muted);">None available.</span>';
                 return;
             }
-            container.innerHTML = items.map(item => `
-                <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
-                    <input type="checkbox" class="label-component-chk" data-type="${type}" data-name="${escapeHtml(item.name)}" data-allergens='${JSON.stringify(item.allergens || [])}'>
-                    <span>${escapeHtml(item.name)} <small style="color:var(--text-muted);">(${item.expiryDate})</small></span>
-                </label>
-            `).join('');
+            container.innerHTML = items.map(function (item) {
+                return (
+                    '<label style="display:flex; align-items:center; gap:6px; cursor:pointer;">' +
+                        '<input type="checkbox" class="label-component-chk" data-type="' + type + '" data-name="' + escapeHtml(item.name) + '" data-allergens=\'' + JSON.stringify(item.allergens || []) + '\'>' +
+                        '<span>' + escapeHtml(item.name) + ' <small style="color:var(--text-muted);">(' + escapeHtml(item.expiryDate) + ')</small></span>' +
+                    '</label>'
+                );
+            }).join("");
         }
+        window.renderLabelCheckboxes = renderLabelCheckboxes;
 
         async function deleteRecord(collectionName, id) {
             if (!confirm("Remove this item from active tracking?")) return;
-            if (window.db && !id.startsWith('local-')) {
+            if (window.db && id.indexOf("local-") !== 0) {
                 await window.deleteDoc(window.doc(window.db, collectionName, id));
-            } else if (collectionName === 'openedIngredients') {
-                state.openedIngredients = state.openedIngredients.filter(i => i.id !== id);
+            } else if (collectionName === "openedIngredients") {
+                state.openedIngredients = state.openedIngredients.filter(function (i) { return i.id !== id; });
                 renderPantryLog();
-                renderLabelCheckboxes(state.openedIngredients, 'opened');
+                renderLabelCheckboxes(state.openedIngredients, "opened");
                 renderBatchIngredientCheckboxes(state.openedIngredients);
             } else {
-                state.batches = state.batches.filter(i => i.id !== id);
+                state.batches = state.batches.filter(function (i) { return i.id !== id; });
                 renderBatchTable();
-                renderLabelCheckboxes(state.batches, 'batch');
+                renderLabelCheckboxes(state.batches, "batch");
             }
         }
 
         function generateFinalLabelPreview() {
-            const productName = document.getElementById('final-product-name').value.trim();
-            const storageDays = parseInt(document.getElementById('final-storage-days').value) || 3;
+            const productName = document.getElementById("final-product-name").value.trim();
+            const storageDays = parseInt(document.getElementById("final-storage-days").value, 10) || 3;
             if (!productName) { alert("Please enter a Final Product Title."); return; }
 
-            const checkedBoxes = document.querySelectorAll('.label-component-chk:checked');
+            const checkedBoxes = document.querySelectorAll(".label-component-chk:checked");
             if (!checkedBoxes.length) { alert("Please select at least one component used in this build."); return; }
 
             let allAllergens = new Set();
             let componentNames = [];
 
-            checkedBoxes.forEach(chk => {
-                componentNames.push(chk.getAttribute('data-name'));
-                const algs = JSON.parse(chk.getAttribute('data-allergens') || '[]');
-                algs.forEach(a => allAllergens.add(a));
+            checkedBoxes.forEach(function (chk) {
+                componentNames.push(chk.getAttribute("data-name"));
+                const algs = JSON.parse(chk.getAttribute("data-allergens") || "[]");
+                algs.forEach(function (a) { allAllergens.add(a); });
             });
 
             const now = new Date();
             const useBy = new Date();
             useBy.setDate(now.getDate() + storageDays);
 
-            document.getElementById('preview-title').innerText = productName;
-            document.getElementById('preview-packed-date').innerText = now.toLocaleDateString('en-GB');
-            document.getElementById('preview-expiry-date').innerText = useBy.toLocaleDateString('en-GB');
-            document.getElementById('preview-components').innerText = componentNames.join(', ');
+            document.getElementById("preview-title").innerText = productName;
+            document.getElementById("preview-packed-date").innerText = now.toLocaleDateString("en-GB");
+            document.getElementById("preview-expiry-date").innerText = useBy.toLocaleDateString("en-GB");
+            document.getElementById("preview-components").innerText = componentNames.join(", ");
 
             const allergenArr = Array.from(allAllergens);
-            document.getElementById('preview-allergens').innerText = allergenArr.length ? allergenArr.join(', ').toUpperCase() : "NONE DECLARED";
+            document.getElementById("preview-allergens").innerText = allergenArr.length ? allergenArr.join(", ").toUpperCase() : "NONE DECLARED";
 
-            document.getElementById('print-label-modal').style.display = 'flex';
+            document.getElementById("print-label-modal").style.display = "flex";
         }
 
         function exportDailyPdf() {
-            document.getElementById('print-date-str').innerText = "Audit Date: " + new Date().toLocaleDateString('en-GB');
+            document.getElementById("print-date-str").innerText = "Audit Date: " + new Date().toLocaleDateString("en-GB");
             window.print();
         }
 
-        // Start live loops cleanly
         updateClock();
         updateTimersDisplay();
         renderBothChecklists();
