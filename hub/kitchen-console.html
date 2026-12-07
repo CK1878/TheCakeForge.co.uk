@@ -108,8 +108,9 @@
         .task-text { font-size: 0.85rem; word-break: break-word; }
         .checklist-item.checked .task-text { text-decoration: line-through; color: var(--text-muted); }
         .task-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-        .schedule-badge { font-size: 0.7rem; padding: 1px 6px; border-radius: 4px; background: #121212; border: 1px solid var(--border); color: var(--alert-amber); }
+        .schedule-badge { font-size: 0.7rem; padding: 1px 6px; border-radius: 4px; background: #121212; border: 1px solid var(--border); color: var(--text-muted); }
         .schedule-badge.due-today { border-color: var(--success); color: var(--success); font-weight: bold; }
+        .schedule-badge.recurring { border-color: var(--alert-amber); color: var(--alert-amber); }
         .task-actions { display: flex; gap: 4px; flex-shrink: 0; }
         .btn-icon { background: #333; color: #fff; border: 1px solid var(--border); padding: 4px 7px; border-radius: 4px; font-size: 0.75rem; cursor: pointer; }
         .btn-icon:hover { background: #444; }
@@ -120,7 +121,7 @@
         .add-task-box { background: var(--surface-accent); padding: 10px; border-radius: 6px; display: flex; flex-direction: column; gap: 8px; }
         .add-task-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
         .add-task-input { flex-grow: 1; background: #121212; border: 1px solid var(--border); color: #fff; padding: 8px; border-radius: 4px; font-size: 0.85rem; min-width: 140px; }
-        .add-task-select { background: #121212; border: 1px solid var(--border); color: #fff; padding: 8px; border-radius: 4px; font-size: 0.85rem; }
+        .add-task-select { background: #121212; border: 1px solid var(--border); color: #fff; padding: 8px; border-radius: 4px; font-size: 0.82rem; }
 
         .spreadsheet-container { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 4px; margin-top: 5px; }
         table.ledger { width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left; min-width: 550px; }
@@ -140,7 +141,7 @@
         .allergen-chip { background: #121212; color: var(--text-muted); border: 1px solid var(--border); padding: 4px 10px; font-size: 0.75rem; border-radius: 12px; cursor: pointer; user-select: none; }
         .allergen-chip.selected { background: var(--alert-red); color: white; border-color: var(--alert-red); font-weight: bold; }
 
-        .modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.85); display: flex; justify-content: center; align-items: center; z-index: 1000; padding: 15px; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.85); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 15px; }
         .modal-card { background: var(--surface); border: 2px solid var(--brand-green); border-radius: 8px; width: 100%; max-width: 500px; padding: 20px; display: flex; flex-direction: column; gap: 14px; max-height: 90vh; overflow-y: auto; }
         .modal-card h3 { color: var(--brand-green); font-size: 1.1rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
         .modal-form-group { display: flex; flex-direction: column; gap: 4px; }
@@ -239,7 +240,14 @@
                         <div class="add-task-box">
                             <div class="add-task-row">
                                 <input type="text" id="new-opening-task" class="add-task-input" placeholder="Add opening check task...">
-                                <input type="date" id="new-opening-date" class="add-task-input" style="max-width:150px; color-scheme:dark;" title="Optional scheduled date (leave blank for daily)">
+                                <select id="new-opening-freq" class="add-task-select" onchange="toggleInlineDateInput('opening')">
+                                    <option value="everyday">Everyday</option>
+                                    <option value="date">Specific Date</option>
+                                    <option value="weekly">Weekly</option>
+                                    <option value="fortnightly">Fortnightly (Every 14d)</option>
+                                    <option value="monthly">Monthly</option>
+                                </select>
+                                <input type="date" id="new-opening-date" class="add-task-input" style="max-width:150px; color-scheme:dark; display:none;">
                                 <button class="btn-action" onclick="addChecklistTask('opening')">+ Add</button>
                             </div>
                         </div>
@@ -257,7 +265,14 @@
                         <div class="add-task-box">
                             <div class="add-task-row">
                                 <input type="text" id="new-closing-task" class="add-task-input" placeholder="Add closing check task...">
-                                <input type="date" id="new-closing-date" class="add-task-input" style="max-width:150px; color-scheme:dark;" title="Optional scheduled date (leave blank for daily)">
+                                <select id="new-closing-freq" class="add-task-select" onchange="toggleInlineDateInput('closing')">
+                                    <option value="everyday">Everyday</option>
+                                    <option value="date">Specific Date</option>
+                                    <option value="weekly">Weekly</option>
+                                    <option value="fortnightly">Fortnightly (Every 14d)</option>
+                                    <option value="monthly">Monthly</option>
+                                </select>
+                                <input type="date" id="new-closing-date" class="add-task-input" style="max-width:150px; color-scheme:dark; display:none;">
                                 <button class="btn-action" style="background-color:var(--copper); color:#fff;" onclick="addChecklistTask('closing')">+ Add</button>
                             </div>
                         </div>
@@ -512,20 +527,33 @@
         </section>
     </main>
 
-    <!-- TASK CALENDAR SCHEDULE MODAL -->
+    <!-- TASK SCHEDULE MODAL (EVERYDAY / DATE / WEEKLY / FORTNIGHTLY / MONTHLY) -->
     <div class="modal-overlay" id="schedule-task-modal" style="display: none;">
-        <div class="modal-card" style="max-width: 400px;">
+        <div class="modal-card" style="max-width: 430px;">
             <h3>Schedule Checklist Task</h3>
             <p id="schedule-task-preview" style="font-size:0.85rem; color:var(--text-main); font-weight:bold;"></p>
+
             <div class="modal-form-group">
-                <label>Scheduled Date (Leave blank for Everyday)</label>
+                <label>Repeat Frequency</label>
+                <select id="schedule-freq-select" class="add-task-select" onchange="toggleModalScheduleDate()">
+                    <option value="everyday">Everyday</option>
+                    <option value="date">Specific Date (One-Off)</option>
+                    <option value="weekly">Weekly (Every 7 Days)</option>
+                    <option value="fortnightly">Fortnightly (Every 14 Days)</option>
+                    <option value="monthly">Monthly (Same Day Each Month)</option>
+                </select>
+            </div>
+
+            <div class="modal-form-group" id="schedule-date-group">
+                <label id="schedule-date-label">Anchor / Scheduled Date</label>
                 <input type="date" id="schedule-date-input" class="add-task-input" style="color-scheme:dark;">
             </div>
+
             <div style="display:flex; justify-content:space-between; gap:8px; margin-top:8px;">
-                <button type="button" class="btn-secondary" onclick="clearTaskScheduleDate()">Make Everyday</button>
+                <button type="button" class="btn-secondary" onclick="resetTaskToEveryday()">Make Everyday</button>
                 <div style="display:flex; gap:8px;">
                     <button type="button" class="btn-secondary" onclick="closeScheduleModal()">Cancel</button>
-                    <button type="button" class="btn-action" onclick="saveTaskScheduleDate()">Save Date</button>
+                    <button type="button" class="btn-action" onclick="saveTaskSchedule()">Save Schedule</button>
                 </div>
             </div>
         </div>
@@ -695,21 +723,23 @@
         };
 
         onSnapshot(query(window.dbCollections.routineLogs, orderBy("timestamp", "desc")), (snapshot) => {
-            state.routineAuditLog = snapshot.docs.map(doc => doc.data());
+            state.routineAuditLog = snapshot.docs.map(d => d.data());
             renderRoutineLogsTable();
         });
 
         onSnapshot(query(window.dbCollections.openedIngredients, orderBy("timestamp", "desc")), (snapshot) => {
-            state.openedIngredients = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-            document.getElementById('opened-count-badge').innerText = `${state.openedIngredients.length} items`;
+            state.openedIngredients = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+            const badge = document.getElementById('opened-count-badge');
+            if (badge) badge.innerText = `${state.openedIngredients.length} items`;
             renderPantryLog();
             renderLabelCheckboxes(state.openedIngredients, 'opened');
             renderBatchIngredientCheckboxes(state.openedIngredients);
         });
 
         onSnapshot(query(window.dbCollections.batchPrep, orderBy("timestamp", "desc")), (snapshot) => {
-            state.batches = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-            document.getElementById('batch-count-badge').innerText = `${state.batches.length} batches`;
+            state.batches = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+            const badge = document.getElementById('batch-count-badge');
+            if (badge) badge.innerText = `${state.batches.length} batches`;
             renderBatchTable();
             renderLabelCheckboxes(state.batches, 'batch');
         });
@@ -727,48 +757,6 @@
     </script>
 
     <script>
-        // PANEL COLLAPSE TOGGLE
-        function togglePanelCollapse(panelId) {
-            const panel = document.getElementById(panelId);
-            if (panel) panel.classList.toggle('collapsed');
-        }
-
-        // WEB BLUETOOTH PRINTER INTEGRATION (MUNBYN RW403B)
-        let bluetoothDevice = null;
-        let gattCharacteristic = null;
-
-        async function connectBluetoothPrinter() {
-            const statusElem = document.getElementById('bt-status');
-            try {
-                statusElem.innerText = "Searching...";
-                bluetoothDevice = await navigator.bluetooth.requestDevice({
-                    filters: [
-                        { namePrefix: 'RW403B' },
-                        { namePrefix: 'MUNBYN' },
-                        { namePrefix: 'Printer' }
-                    ],
-                    optionalServices: ['000018f0-0000-1000-8000-00805f9b34fb', '49535343-fe7d-4ae5-8fa9-9fafd205e455']
-                });
-
-                const server = await bluetoothDevice.gatt.connect();
-                const service = await server.getPrimaryService('000018f0-0000-1000-8000-00805f9b34fb');
-                gattCharacteristic = await service.getCharacteristic('00002af1-0000-1000-8000-00805f9b34fb');
-
-                statusElem.innerText = "Printer Ready";
-                alert("Connected successfully to Munbyn Printer!");
-            } catch (error) {
-                console.error("Bluetooth connection error:", error);
-                statusElem.innerText = "Connect Munbyn";
-                alert("Bluetooth connection failed or cancelled. Ensure Bluetooth is enabled.");
-            }
-        }
-
-        function printThermalLabel() {
-            document.body.classList.add('printing-label');
-            window.print();
-            document.body.classList.remove('printing-label');
-        }
-
         const BARCODE_DB = {
             "5010029000148": { name: "Self Raising Flour 1.5kg", defaultDays: 30, allergens: ["Gluten"] },
             "5000128001234": { name: "Callebaut 811 Dark Callets", defaultDays: 90, allergens: ["Soya", "Milk"] },
@@ -783,11 +771,11 @@
 
         const DEFAULT_OPENING_TASKS = [
             "Clear family items and personal belongings out of production spaces.",
-            "Verify pet isolation from kitchen and food storage zones.",
+            "Verify absolute pet isolation from kitchen and food storage zones.",
             "Disinfect primary food contact surfaces & equipment (BS EN 1276).",
             "Verify clean chef whites/apron put on & hair tied back/covered.",
-            "Handwashing sink stocked with warm water, anti-bacterial soap & paper towels.",
-            "Fridge & freezer operating within target ranges (Fridge <5°C, Freezer <-18°C).",
+            "Handwashing sink stocked with warm water, anti-bacterial soap, & paper towels.",
+            "Fridge & freezer operating within target temp ranges (Fridge <5°C, Freezer <-18°C).",
             "Verify clean mixing bowls, pans, and staging gear ready."
         ];
 
@@ -805,13 +793,15 @@
         let activeStaff = "Primary Baker";
         let activeLockoutContext = null;
         let editingScheduleTaskId = null;
+        let bluetoothDevice = null;
+        let gattCharacteristic = null;
 
         let state = {
             mode: "STANDARD",
             fridgeTemp: 4.0, 
             freezerTemp: -18.0,
-            openingTasks: [],
-            closingTasks: [],
+            openingTasks: DEFAULT_OPENING_TASKS.map((text, i) => ({ id: `local-open-${i}`, category: 'opening', text, frequency: 'everyday', anchorDate: '', checked: false, order: i })),
+            closingTasks: DEFAULT_CLOSING_TASKS.map((text, i) => ({ id: `local-close-${i}`, category: 'closing', text, frequency: 'everyday', anchorDate: '', checked: false, order: i })),
             batches: [],
             openedIngredients: [],
             routineAuditLog: [],
@@ -819,6 +809,15 @@
             bakeTimerRunning: false,
             intervals: { fridge: 12, sanitize: 2, waste: 4 }
         };
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&','<':'<','>':'>','"':'"',"'":''' }[m]));
+        }
+
+        function togglePanelCollapse(panelId) {
+            const panel = document.getElementById(panelId);
+            if (panel) panel.classList.toggle('collapsed');
+        }
 
         function getTodayISO() {
             const now = new Date();
@@ -829,9 +828,79 @@
         }
 
         function formatISOToGB(isoStr) {
-            if (!isoStr) return "";
+            if (!isoStr || !isoStr.includes('-')) return "";
             const [y, m, d] = isoStr.split('-');
             return `${d}/${m}/${y}`;
+        }
+
+        function parseLocalDate(isoStr) {
+            if (!isoStr || !isoStr.includes('-')) return null;
+            const [y, m, d] = isoStr.split('-').map(Number);
+            return new Date(y, m - 1, d);
+        }
+
+        function isTaskDueToday(task) {
+            const freq = task.frequency || (task.scheduledDate ? 'date' : 'everyday');
+            const anchorStr = task.anchorDate || task.scheduledDate || '';
+            if (freq === 'everyday') return true;
+            if (!anchorStr) return true;
+
+            const today = new Date();
+            const todayMid = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+            const anchorMid = parseLocalDate(anchorStr);
+            if (!anchorMid) return true;
+
+            if (freq === 'date') {
+                return todayMid.getTime() === anchorMid.getTime();
+            }
+            if (freq === 'weekly') {
+                const diffDays = Math.floor((todayMid - anchorMid) / 86400000);
+                return diffDays >= 0 && diffDays % 7 === 0;
+            }
+            if (freq === 'fortnightly') {
+                const diffDays = Math.floor((todayMid - anchorMid) / 86400000);
+                return diffDays >= 0 && diffDays % 14 === 0;
+            }
+            if (freq === 'monthly') {
+                return todayMid.getTime() >= anchorMid.getTime() && todayMid.getDate() === anchorMid.getDate();
+            }
+            return true;
+        }
+
+        function getScheduleBadge(task) {
+            const freq = task.frequency || (task.scheduledDate ? 'date' : 'everyday');
+            const anchorStr = task.anchorDate || task.scheduledDate || '';
+            const gbDate = formatISOToGB(anchorStr);
+            const anchorDateObj = parseLocalDate(anchorStr);
+
+            if (freq === 'everyday') {
+                return `<span class="schedule-badge">Everyday</span>`;
+            }
+            if (freq === 'date') {
+                return `<span class="schedule-badge due-today">📅 ${gbDate || 'Scheduled'}</span>`;
+            }
+            if (freq === 'weekly') {
+                return `<span class="schedule-badge recurring">🔁 Weekly (${gbDate})</span>`;
+            }
+            if (freq === 'fortnightly') {
+                return `<span class="schedule-badge recurring">🔁 Fortnightly / 14d (from ${gbDate})</span>`;
+            }
+            if (freq === 'monthly') {
+                const dayNum = anchorDateObj ? anchorDateObj.getDate() : '';
+                return `<span class="schedule-badge recurring">🔁 Monthly (Day ${dayNum})</span>`;
+            }
+            return `<span class="schedule-badge">Everyday</span>`;
+        }
+
+        function toggleInlineDateInput(category) {
+            const freq = document.getElementById(`new-${category}-freq`).value;
+            const dateInput = document.getElementById(`new-${category}-date`);
+            if (freq === 'everyday') {
+                dateInput.style.display = 'none';
+            } else {
+                dateInput.style.display = 'inline-block';
+                if (!dateInput.value) dateInput.value = getTodayISO();
+            }
         }
 
         async function seedDefaultChecklistTasks() {
@@ -839,20 +908,12 @@
             const promises = [];
             DEFAULT_OPENING_TASKS.forEach((text, idx) => {
                 promises.push(window.addDoc(window.dbCollections.checklistTasks, {
-                    category: 'opening',
-                    text,
-                    scheduledDate: '',
-                    checked: false,
-                    order: idx
+                    category: 'opening', text, frequency: 'everyday', anchorDate: '', checked: false, order: idx
                 }));
             });
             DEFAULT_CLOSING_TASKS.forEach((text, idx) => {
                 promises.push(window.addDoc(window.dbCollections.checklistTasks, {
-                    category: 'closing',
-                    text,
-                    scheduledDate: '',
-                    checked: false,
-                    order: idx
+                    category: 'closing', text, frequency: 'everyday', anchorDate: '', checked: false, order: idx
                 }));
             });
             await Promise.all(promises);
@@ -863,47 +924,40 @@
             const progressEl = document.getElementById(progressId);
             if (!container) return;
 
-            const todayISO = getTodayISO();
-            const visibleTasks = tasks.filter(t => !t.scheduledDate || t.scheduledDate === todayISO);
-            const hiddenScheduled = tasks.filter(t => t.scheduledDate && t.scheduledDate !== todayISO);
+            const dueTodayTasks = tasks.filter(isTaskDueToday);
+            const upcomingTasks = tasks.filter(t => !isTaskDueToday(t));
 
-            const checkedCount = visibleTasks.filter(t => t.checked).length;
-            if (progressEl) progressEl.innerText = `${checkedCount}/${visibleTasks.length} today`;
+            const checkedCount = dueTodayTasks.filter(t => t.checked).length;
+            if (progressEl) progressEl.innerText = `${checkedCount}/${dueTodayTasks.length} due today`;
 
             let html = '';
-            if (!visibleTasks.length) {
-                html += `<div style="font-size:0.8rem; color:var(--text-muted); padding:8px;">No tasks due today.</div>`;
+            if (!dueTodayTasks.length) {
+                html += `<div style="font-size:0.8rem; color:var(--text-muted); padding:8px;">No tasks scheduled for today.</div>`;
             } else {
-                html += visibleTasks.map(task => {
-                    const badgeHtml = task.scheduledDate
-                        ? `<span class="schedule-badge due-today">📅 Scheduled Today (${formatISOToGB(task.scheduledDate)})</span>`
-                        : `<span class="schedule-badge">Everyday</span>`;
-
-                    return `
-                        <div class="checklist-item ${task.checked ? 'checked' : ''}">
-                            <div class="checklist-main-click" onclick="toggleChecklistTask('${task.id}', ${!task.checked})">
-                                <div class="checkbox-mock"></div>
-                                <div class="task-content">
-                                    <div class="task-text">${escapeHtml(task.text)}</div>
-                                    <div class="task-meta">${badgeHtml}</div>
-                                </div>
-                            </div>
-                            <div class="task-actions">
-                                <button type="button" class="btn-icon" title="Schedule date" onclick="openScheduleModal('${task.id}')">📅</button>
-                                <button type="button" class="btn-icon danger" title="Remove task" onclick="deleteChecklistTask('${task.id}')">✕</button>
+                html += dueTodayTasks.map(task => `
+                    <div class="checklist-item ${task.checked ? 'checked' : ''}">
+                        <div class="checklist-main-click" onclick="toggleChecklistTask('${task.id}', ${!task.checked})">
+                            <div class="checkbox-mock"></div>
+                            <div class="task-content">
+                                <div class="task-text">${escapeHtml(task.text)}</div>
+                                <div class="task-meta">${getScheduleBadge(task)}</div>
                             </div>
                         </div>
-                    `;
-                }).join('');
+                        <div class="task-actions">
+                            <button type="button" class="btn-icon" title="Schedule / Repeat" onclick="openScheduleModal('${task.id}')">📅</button>
+                            <button type="button" class="btn-icon danger" title="Remove task" onclick="deleteChecklistTask('${task.id}')">✕</button>
+                        </div>
+                    </div>
+                `).join('');
             }
 
-            if (hiddenScheduled.length) {
+            if (upcomingTasks.length) {
                 html += `<div style="margin-top:6px; padding-top:6px; border-top:1px dashed var(--border); font-size:0.75rem; color:var(--text-muted);">
-                    <strong style="display:block; margin-bottom:4px;">Future Scheduled Tasks (${hiddenScheduled.length}):</strong>
-                    ${hiddenScheduled.map(t => `
-                        <div style="display:flex; justify-content:space-between; align-items:center; padding:4px 6px; background:#121212; border-radius:4px; margin-bottom:4px;">
-                            <span>${escapeHtml(t.text)} <strong style="color:var(--alert-amber);">(${formatISOToGB(t.scheduledDate)})</strong></span>
-                            <span style="display:flex; gap:4px;">
+                    <strong style="display:block; margin-bottom:4px;">Scheduled / Non-Due Tasks (${upcomingTasks.length}):</strong>
+                    ${upcomingTasks.map(t => `
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; padding:5px 6px; background:#121212; border-radius:4px; margin-bottom:4px;">
+                            <span>${escapeHtml(t.text)} ${getScheduleBadge(t)}</span>
+                            <span style="display:flex; gap:4px; flex-shrink:0;">
                                 <button type="button" class="btn-icon" onclick="openScheduleModal('${t.id}')">📅</button>
                                 <button type="button" class="btn-icon danger" onclick="deleteChecklistTask('${t.id}')">✕</button>
                             </span>
@@ -918,46 +972,70 @@
         function renderBothChecklists() {
             renderChecklistColumn(state.openingTasks, 'opening-checklist-list', 'opening-progress-label');
             renderChecklistColumn(state.closingTasks, 'closing-checklist-list', 'closing-progress-label');
-            const totalDone = state.openingTasks.filter(t => t.checked).length + state.closingTasks.filter(t => t.checked).length;
-            const totalAll = state.openingTasks.length + state.closingTasks.length;
+            const dueOpen = state.openingTasks.filter(isTaskDueToday);
+            const dueClose = state.closingTasks.filter(isTaskDueToday);
+            const doneCount = dueOpen.filter(t => t.checked).length + dueClose.filter(t => t.checked).length;
+            const totalCount = dueOpen.length + dueClose.length;
             const badge = document.getElementById('checklist-summary-badge');
-            if (badge) badge.innerText = `${totalDone}/${totalAll} completed`;
+            if (badge) badge.innerText = `${doneCount}/${totalCount} due today complete`;
         }
 
         async function addChecklistTask(category) {
-            const inputId = category === 'opening' ? 'new-opening-task' : 'new-closing-task';
-            const dateId = category === 'opening' ? 'new-opening-date' : 'new-closing-date';
-            const text = document.getElementById(inputId).value.trim();
-            const scheduledDate = document.getElementById(dateId).value || '';
+            const textInput = document.getElementById(`new-${category}-task`);
+            const freqSelect = document.getElementById(`new-${category}-freq`);
+            const dateInput = document.getElementById(`new-${category}-date`);
+
+            const text = textInput.value.trim();
+            const frequency = freqSelect.value;
+            const anchorDate = frequency === 'everyday' ? '' : (dateInput.value || getTodayISO());
 
             if (!text) {
                 alert("Please enter a checklist task.");
                 return;
             }
 
+            const newTask = {
+                category,
+                text,
+                frequency,
+                anchorDate,
+                checked: false,
+                order: Date.now()
+            };
+
             if (window.db && window.dbCollections) {
-                await window.addDoc(window.dbCollections.checklistTasks, {
-                    category,
-                    text,
-                    scheduledDate,
-                    checked: false,
-                    order: Date.now()
-                });
+                await window.addDoc(window.dbCollections.checklistTasks, newTask);
+            } else {
+                const localObj = { id: `local-${Date.now()}`, ...newTask };
+                if (category === 'opening') state.openingTasks.push(localObj);
+                else state.closingTasks.push(localObj);
+                renderBothChecklists();
             }
 
-            document.getElementById(inputId).value = '';
-            document.getElementById(dateId).value = '';
+            textInput.value = '';
+            freqSelect.value = 'everyday';
+            dateInput.value = '';
+            dateInput.style.display = 'none';
         }
 
         async function toggleChecklistTask(taskId, newChecked) {
-            if (!window.db) return;
-            await window.setDoc(window.doc(window.db, "checklistTasks", taskId), { checked: newChecked }, { merge: true });
+            if (window.db && !taskId.startsWith('local-')) {
+                await window.setDoc(window.doc(window.db, "checklistTasks", taskId), { checked: newChecked }, { merge: true });
+            } else {
+                const t = findChecklistTask(taskId);
+                if (t) t.checked = newChecked;
+                renderBothChecklists();
+            }
         }
 
         async function deleteChecklistTask(taskId) {
-            if (!window.db) return;
-            if (confirm("Remove this task from the checklist?")) {
+            if (!confirm("Remove this task from the checklist?")) return;
+            if (window.db && !taskId.startsWith('local-')) {
                 await window.deleteDoc(window.doc(window.db, "checklistTasks", taskId));
+            } else {
+                state.openingTasks = state.openingTasks.filter(t => t.id !== taskId);
+                state.closingTasks = state.closingTasks.filter(t => t.id !== taskId);
+                renderBothChecklists();
             }
         }
 
@@ -965,12 +1043,33 @@
             return [...state.openingTasks, ...state.closingTasks].find(t => t.id === taskId) || null;
         }
 
+        function toggleModalScheduleDate() {
+            const freq = document.getElementById('schedule-freq-select').value;
+            const group = document.getElementById('schedule-date-group');
+            const label = document.getElementById('schedule-date-label');
+            const dateInput = document.getElementById('schedule-date-input');
+
+            if (freq === 'everyday') {
+                group.style.display = 'none';
+            } else {
+                group.style.display = 'flex';
+                if (!dateInput.value) dateInput.value = getTodayISO();
+                if (freq === 'date') label.innerText = "Scheduled Date";
+                else if (freq === 'fortnightly') label.innerText = "Fortnightly Start / Anchor Date (Every 14 Days)";
+                else if (freq === 'monthly') label.innerText = "Monthly Anchor Date (Repeats on This Day of Month)";
+                else label.innerText = "Weekly Start / Anchor Date (Every 7 Days)";
+            }
+        }
+
         function openScheduleModal(taskId) {
             const task = findChecklistTask(taskId);
             if (!task) return;
             editingScheduleTaskId = taskId;
             document.getElementById('schedule-task-preview').innerText = task.text;
-            document.getElementById('schedule-date-input').value = task.scheduledDate || '';
+            const currentFreq = task.frequency || (task.scheduledDate ? 'date' : 'everyday');
+            document.getElementById('schedule-freq-select').value = currentFreq;
+            document.getElementById('schedule-date-input').value = task.anchorDate || task.scheduledDate || getTodayISO();
+            toggleModalScheduleDate();
             document.getElementById('schedule-task-modal').style.display = 'flex';
         }
 
@@ -979,21 +1078,65 @@
             document.getElementById('schedule-task-modal').style.display = 'none';
         }
 
-        async function saveTaskScheduleDate() {
-            if (!editingScheduleTaskId || !window.db) return;
-            const dateVal = document.getElementById('schedule-date-input').value || '';
-            await window.setDoc(window.doc(window.db, "checklistTasks", editingScheduleTaskId), { scheduledDate: dateVal }, { merge: true });
+        async function applyScheduleUpdate(taskId, frequency, anchorDate) {
+            if (window.db && !taskId.startsWith('local-')) {
+                await window.setDoc(window.doc(window.db, "checklistTasks", taskId), { frequency, anchorDate }, { merge: true });
+            } else {
+                const t = findChecklistTask(taskId);
+                if (t) {
+                    t.frequency = frequency;
+                    t.anchorDate = anchorDate;
+                }
+                renderBothChecklists();
+            }
+        }
+
+        async function saveTaskSchedule() {
+            if (!editingScheduleTaskId) return;
+            const freq = document.getElementById('schedule-freq-select').value;
+            const dateVal = freq === 'everyday' ? '' : (document.getElementById('schedule-date-input').value || getTodayISO());
+            await applyScheduleUpdate(editingScheduleTaskId, freq, dateVal);
             closeScheduleModal();
         }
 
-        async function clearTaskScheduleDate() {
-            if (!editingScheduleTaskId || !window.db) return;
-            await window.setDoc(window.doc(window.db, "checklistTasks", editingScheduleTaskId), { scheduledDate: '' }, { merge: true });
+        async function resetTaskToEveryday() {
+            if (!editingScheduleTaskId) return;
+            await applyScheduleUpdate(editingScheduleTaskId, 'everyday', '');
             closeScheduleModal();
         }
 
-        function escapeHtml(str) {
-            return String(str).replace(/[&<>"']/g, m => ({ '&':'&','<':'<','>':'>','"':'"',"'":''' }[m]));
+        async function connectBluetoothPrinter() {
+            const statusElem = document.getElementById('bt-status');
+            if (!navigator.bluetooth) {
+                alert("Web Bluetooth isn't supported in this browser; use the 6x4 label preview print dialog.");
+                return;
+            }
+            try {
+                statusElem.innerText = "Searching...";
+                bluetoothDevice = await navigator.bluetooth.requestDevice({
+                    filters: [
+                        { namePrefix: 'RW403B' },
+                        { namePrefix: 'MUNBYN' },
+                        { namePrefix: 'Printer' }
+                    ],
+                    optionalServices: ['000018f0-0000-1000-8000-00805f9b34fb', '49535343-fe7d-4ae5-8fa9-9fafd205e455']
+                });
+                const server = await bluetoothDevice.gatt.connect();
+                const service = await server.getPrimaryService('000018f0-0000-1000-8000-00805f9b34fb');
+                gattCharacteristic = await service.getCharacteristic('00002af1-0000-1000-8000-00805f9b34fb');
+                statusElem.innerText = "Printer Ready";
+                alert("Connected successfully to Munbyn Printer!");
+            } catch (error) {
+                console.error("Bluetooth connection error:", error);
+                statusElem.innerText = "Connect Munbyn";
+                alert("Bluetooth connection failed or cancelled.");
+            }
+        }
+
+        function printThermalLabel() {
+            document.body.classList.add('printing-label');
+            window.print();
+            document.body.classList.remove('printing-label');
         }
 
         function updateActiveStaff() {
@@ -1002,15 +1145,13 @@
 
         function updateClock() {
             const now = new Date();
-            const timeStr = now.toLocaleTimeString([], { hour12: false });
+            const timeStr = now.toLocaleTimeString('en-GB', { hour12: false });
             const dateStr = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
             const clockEl = document.getElementById('clock');
             const dateEl = document.getElementById('date');
             if (clockEl) clockEl.textContent = timeStr;
             if (dateEl) dateEl.textContent = dateStr;
         }
-        setInterval(updateClock, 1000);
-        updateClock();
 
         function formatSeconds(seconds) {
             const h = Math.floor(seconds / 3600).toString().padStart(2, '0');
@@ -1027,6 +1168,7 @@
 
             ['fridge', 'sanitize', 'waste'].forEach(key => {
                 const card = document.getElementById(`timer-${key}`);
+                if (!card) return;
                 if (state.timers[key] <= 0) {
                     card.classList.add('alarm');
                     card.classList.remove('active');
@@ -1051,7 +1193,6 @@
             }
             updateTimersDisplay();
         }
-        setInterval(decrementTimers, 1000);
 
         async function triggerRoutineReset(routineKey) {
             const labels = { fridge: "Fridge Audit Reset", sanitize: "Sanitisation Routine Reset", waste: "Bin Pull & Sanitise Reset" };
@@ -1059,13 +1200,18 @@
             state.timers[routineKey] = state.intervals[routineKey] * 3600;
             updateTimersDisplay();
 
+            const entry = {
+                timestamp: new Date().toLocaleTimeString('en-GB'),
+                date: new Date().toLocaleDateString('en-GB'),
+                action: actionName,
+                staff: activeStaff
+            };
+
             if (window.db && window.dbCollections) {
-                await window.addDoc(window.dbCollections.routineLogs, {
-                    timestamp: new Date().toLocaleTimeString('en-GB'),
-                    date: new Date().toLocaleDateString('en-GB'),
-                    action: actionName,
-                    staff: activeStaff
-                });
+                await window.addDoc(window.dbCollections.routineLogs, entry);
+            } else {
+                state.routineAuditLog.unshift(entry);
+                renderRoutineLogsTable();
             }
         }
 
@@ -1079,8 +1225,8 @@
             tbody.innerHTML = state.routineAuditLog.map(log => `
                 <tr>
                     <td class="timestamp">${log.timestamp || '---'}</td>
-                    <td>${log.action || '---'}</td>
-                    <td>${log.staff || 'Primary Baker'}</td>
+                    <td>${escapeHtml(log.action || '---')}</td>
+                    <td>${escapeHtml(log.staff || 'Primary Baker')}</td>
                 </tr>
             `).join('');
         }
@@ -1091,8 +1237,7 @@
         }
 
         function adjustBakeTimer(mins) {
-            state.timers.bake += mins * 60;
-            if (state.timers.bake < 0) state.timers.bake = 0;
+            state.timers.bake = Math.max(0, state.timers.bake + mins * 60);
             updateTimersDisplay();
         }
 
@@ -1121,6 +1266,7 @@
         }
 
         function validateIngredientExpiry(ingredientName, expiryDateStr, staffName) {
+            if (!expiryDateStr || !expiryDateStr.includes('/')) return true;
             const [day, month, year] = expiryDateStr.split('/');
             const expiryDate = new Date(`${year}-${month}-${day}`);
             const today = new Date();
@@ -1151,13 +1297,17 @@
                 alert("EHO Compliance Rule: You must record a corrective action before clearing this safety lockout.");
                 return;
             }
+            const logEntry = {
+                timestamp: new Date().toLocaleTimeString('en-GB'),
+                date: new Date().toLocaleDateString('en-GB'),
+                action: `[SAFETY LOCKOUT RESOLVED] ${activeLockoutContext.description} | Action: ${actionText}`,
+                staff: activeLockoutContext.staff
+            };
             if (window.db && window.dbCollections) {
-                await window.addDoc(window.dbCollections.routineLogs, {
-                    timestamp: new Date().toLocaleTimeString('en-GB'),
-                    date: new Date().toLocaleDateString('en-GB'),
-                    action: `[SAFETY LOCKOUT RESOLVED] ${activeLockoutContext.description} | Action: ${actionText}`,
-                    staff: activeLockoutContext.staff
-                });
+                await window.addDoc(window.dbCollections.routineLogs, logEntry);
+            } else {
+                state.routineAuditLog.unshift(logEntry);
+                renderRoutineLogsTable();
             }
             document.getElementById('safety-lockout-modal').style.display = 'none';
             activeLockoutContext = null;
@@ -1177,9 +1327,8 @@
         function setOperationalMode(mode) {
             state.mode = mode;
             ['standard', 'peak', 'warm'].forEach(m => {
-                document.getElementById(`mode-${m}`).classList.remove('active');
+                document.getElementById(`mode-${m}`).classList.toggle('active', m.toUpperCase() === mode);
             });
-            document.getElementById(`mode-${mode.toLowerCase()}`).classList.add('active');
         }
 
         function toggleCameraScanner() {
@@ -1261,10 +1410,11 @@
         function closeLabelModal() { document.getElementById('print-label-modal').style.display = 'none'; }
 
         async function saveProductFromModal() {
-            const name = document.getElementById('modal-name').value;
-            const code = document.getElementById('modal-code').value;
-            let expiryStr = "";
+            const name = document.getElementById('modal-name').value.trim();
+            const code = document.getElementById('modal-code').value.trim();
+            if (!name) { alert("Product name is required."); return; }
 
+            let expiryStr = "";
             if (activeExpiryMode === 'days') {
                 const days = parseInt(document.getElementById('modal-pao-days').value) || 14;
                 const expDate = new Date();
@@ -1281,18 +1431,26 @@
                 return;
             }
 
+            const payload = {
+                name,
+                barcode: code || "MANUAL",
+                allergens: Array.from(modalSelectedAllergens),
+                expiryDate: expiryStr,
+                timestamp: new Date().toLocaleDateString('en-GB'),
+                staff: activeStaff
+            };
+
             if (window.db && window.dbCollections) {
-                await window.addDoc(window.dbCollections.openedIngredients, {
-                    name,
-                    barcode: code || "MANUAL",
-                    allergens: Array.from(modalSelectedAllergens),
-                    expiryDate: expiryStr,
-                    timestamp: new Date().toLocaleDateString('en-GB'),
-                    staff: activeStaff
-                });
-                document.getElementById('barcode-input').value = '';
-                closeProductModal();
+                await window.addDoc(window.dbCollections.openedIngredients, payload);
+            } else {
+                state.openedIngredients.unshift({ id: `local-open-${Date.now()}`, ...payload });
+                renderPantryLog();
+                renderLabelCheckboxes(state.openedIngredients, 'opened');
+                renderBatchIngredientCheckboxes(state.openedIngredients);
             }
+
+            document.getElementById('barcode-input').value = '';
+            closeProductModal();
         }
 
         function renderPantryLog() {
@@ -1303,15 +1461,14 @@
                 return;
             }
             tbody.innerHTML = state.openedIngredients.map(item => {
-                validateIngredientExpiry(item.name, item.expiryDate, activeStaff);
-                const allergenTags = (item.allergens || []).map(a => `<span class="ingredient-tag">${a}</span>`).join(' ') || '<span style="color:#666;">None</span>';
+                const allergenTags = (item.allergens || []).map(a => `<span class="ingredient-tag">${escapeHtml(a)}</span>`).join(' ') || '<span style="color:#666;">None</span>';
                 return `
                     <tr>
                         <td class="timestamp">${item.timestamp || '---'}</td>
                         <td><strong>${escapeHtml(item.name)}</strong></td>
                         <td>${allergenTags}</td>
                         <td style="color: var(--success); font-weight: bold; font-variant-numeric: tabular-nums;">${item.expiryDate}</td>
-                        <td>${item.staff || 'Primary Baker'}</td>
+                        <td>${escapeHtml(item.staff || 'Primary Baker')}</td>
                         <td><button class="btn-print" onclick="deleteRecord('openedIngredients', '${item.id}')" style="background:#444;">🗑️ Clear</button></td>
                     </tr>
                 `;
@@ -1352,18 +1509,25 @@
             const exp = new Date();
             exp.setDate(now.getDate() + days);
 
+            const payload = {
+                name,
+                usedIngredients: usedIngredients.length ? usedIngredients : ['None specified'],
+                allergens: Array.from(batchAllergens),
+                expiryDate: exp.toLocaleDateString('en-GB'),
+                timestamp: now.toLocaleDateString('en-GB'),
+                staff: activeStaff
+            };
+
             if (window.db && window.dbCollections) {
-                await window.addDoc(window.dbCollections.batchPrep, {
-                    name,
-                    usedIngredients: usedIngredients.length ? usedIngredients : ['None specified'],
-                    allergens: Array.from(batchAllergens),
-                    expiryDate: exp.toLocaleDateString('en-GB'),
-                    timestamp: now.toLocaleDateString('en-GB'),
-                    staff: activeStaff
-                });
-                document.getElementById('batch-name-input').value = "";
-                document.querySelectorAll('.batch-ing-chk').forEach(c => c.checked = false);
+                await window.addDoc(window.dbCollections.batchPrep, payload);
+            } else {
+                state.batches.unshift({ id: `local-batch-${Date.now()}`, ...payload });
+                renderBatchTable();
+                renderLabelCheckboxes(state.batches, 'batch');
             }
+
+            document.getElementById('batch-name-input').value = "";
+            document.querySelectorAll('.batch-ing-chk').forEach(c => c.checked = false);
         }
 
         function renderBatchTable() {
@@ -1381,7 +1545,7 @@
                         <td style="font-weight:600;">${escapeHtml(item.name)}</td>
                         <td>${usedHtml}</td>
                         <td style="color:var(--success); font-weight:bold; font-variant-numeric:tabular-nums;">${item.expiryDate}</td>
-                        <td>${item.staff || 'Primary Baker'}</td>
+                        <td>${escapeHtml(item.staff || 'Primary Baker')}</td>
                         <td><button class="btn-print" onclick="deleteRecord('batchPrep', '${item.id}')" style="background:#444;">🗑️ Clear</button></td>
                     </tr>
                 `;
@@ -1405,8 +1569,18 @@
         }
 
         async function deleteRecord(collectionName, id) {
-            if (confirm("Remove this item from active tracking?")) {
+            if (!confirm("Remove this item from active tracking?")) return;
+            if (window.db && !id.startsWith('local-')) {
                 await window.deleteDoc(window.doc(window.db, collectionName, id));
+            } else if (collectionName === 'openedIngredients') {
+                state.openedIngredients = state.openedIngredients.filter(i => i.id !== id);
+                renderPantryLog();
+                renderLabelCheckboxes(state.openedIngredients, 'opened');
+                renderBatchIngredientCheckboxes(state.openedIngredients);
+            } else {
+                state.batches = state.batches.filter(i => i.id !== id);
+                renderBatchTable();
+                renderLabelCheckboxes(state.batches, 'batch');
             }
         }
 
@@ -1447,7 +1621,15 @@
             window.print();
         }
 
+        // Start live loops cleanly
+        updateClock();
+        updateTimersDisplay();
         renderBothChecklists();
+        renderRoutineLogsTable();
+        renderPantryLog();
+        renderBatchTable();
+        setInterval(updateClock, 1000);
+        setInterval(decrementTimers, 1000);
     </script>
 </body>
 </html>
