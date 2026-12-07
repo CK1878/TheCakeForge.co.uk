@@ -52,10 +52,24 @@
 
         main { display: grid; grid-template-columns: 1fr; gap: 10px; width: 100%; }
         @media (min-width: 900px) { main { grid-template-columns: 1fr 1.1fr; } }
+        .panel-full { grid-column: 1 / -1; }
 
         .panel { background-color: var(--surface); border-radius: 8px; padding: 15px; display: flex; flex-direction: column; border: 1px solid var(--border); }
-        .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); gap: 5px; }
-        h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .panel-header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding-bottom: 8px; border-bottom: 1px solid var(--border); gap: 8px;
+            cursor: pointer; user-select: none;
+        }
+        .panel-header:hover h2 { color: var(--brand-green); }
+        .panel-header-left { display: flex; align-items: center; gap: 8px; }
+        .panel-header-right { display: flex; align-items: center; gap: 8px; font-size: 0.75rem; color: var(--text-muted); }
+        .collapse-chevron { font-size: 0.8rem; color: var(--brand-green); transition: transform 0.2s ease; }
+        .panel.collapsed .collapse-chevron { transform: rotate(-90deg); }
+        .panel.collapsed .panel-header { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+        .panel.collapsed .panel-body { display: none; }
+        .panel-body { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+
+        h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.5px; transition: color 0.15s ease; }
 
         .timer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
         .timer-card { background: var(--surface-accent); padding: 12px; border-radius: 6px; border-left: 4px solid var(--text-muted); }
@@ -67,24 +81,44 @@
         .timer-time { font-size: 1.3rem; font-weight: bold; font-variant-numeric: tabular-nums; margin: 4px 0; }
         .timer-controls button { background: #333; color: white; border: none; padding: 6px 10px; font-size: 0.75rem; border-radius: 4px; cursor: pointer; margin-right: 4px; margin-top: 4px; }
 
-        .temp-row { background: var(--surface-accent); padding: 12px 15px; border-radius: 6px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .temp-row { background: var(--surface-accent); padding: 12px 15px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
         .temp-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
         .btn-temp { background: #333; color: white; border: none; width: 40px; height: 40px; border-radius: 50%; font-size: 1.4rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
         .temp-display { font-size: 1.4rem; font-weight: bold; min-width: 75px; text-align: center; font-variant-numeric: tabular-nums; }
 
-        .deviation-panel { background-color: rgba(255, 145, 0, 0.1); border: 1px solid var(--alert-amber); border-radius: 6px; padding: 10px; margin-bottom: 10px; display: none; }
+        .deviation-panel { background-color: rgba(255, 145, 0, 0.1); border: 1px solid var(--alert-amber); border-radius: 6px; padding: 10px; display: none; }
         .deviation-panel textarea { width: 100%; background: #121212; border: 1px solid var(--border); color: white; padding: 8px; border-radius: 4px; resize: none; font-size: 0.85rem; }
 
-        .checklist-item { display: flex; align-items: center; padding: 12px; background: var(--surface-accent); margin-bottom: 8px; border-radius: 6px; cursor: pointer; }
-        .checklist-item.checked { border-left: 4px solid var(--success); opacity: 0.6; }
-        .checkbox-mock { width: 22px; height: 22px; border: 2px solid #555; border-radius: 4px; margin-right: 12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: bold;}
+        /* DUAL CHECKLISTS GRID */
+        .checklists-dual-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+        @media (min-width: 850px) { .checklists-dual-grid { grid-template-columns: 1fr 1fr; } }
+        .checklist-column { background: #171717; border: 1px solid var(--border); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+        .checklist-col-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+        .checklist-col-title { font-size: 0.85rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; }
+        .checklist-col-title.opening { color: var(--brand-green); }
+        .checklist-col-title.closing { color: var(--copper); }
+
+        .checklist-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; background: var(--surface-accent); border-radius: 6px; border-left: 3px solid transparent; }
+        .checklist-item.checked { border-left-color: var(--success); opacity: 0.65; }
+        .checklist-main-click { display: flex; align-items: center; flex-grow: 1; cursor: pointer; min-width: 0; }
+        .checkbox-mock { width: 20px; height: 20px; border: 2px solid #555; border-radius: 4px; margin-right: 10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.8rem; }
         .checklist-item.checked .checkbox-mock { border-color: var(--success); background-color: var(--success); color: black; }
-        .checklist-item.checked .checkbox-mock::after { content: "✓"; font-size: 0.85rem; }
-        .task-text { font-size: 0.85rem; flex-grow: 1; pointer-events: none; }
+        .checklist-item.checked .checkbox-mock::after { content: "✓"; }
+        .task-content { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+        .task-text { font-size: 0.85rem; word-break: break-word; }
+        .checklist-item.checked .task-text { text-decoration: line-through; color: var(--text-muted); }
+        .task-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+        .schedule-badge { font-size: 0.7rem; padding: 1px 6px; border-radius: 4px; background: #121212; border: 1px solid var(--border); color: var(--alert-amber); }
+        .schedule-badge.due-today { border-color: var(--success); color: var(--success); font-weight: bold; }
+        .task-actions { display: flex; gap: 4px; flex-shrink: 0; }
+        .btn-icon { background: #333; color: #fff; border: 1px solid var(--border); padding: 4px 7px; border-radius: 4px; font-size: 0.75rem; cursor: pointer; }
+        .btn-icon:hover { background: #444; }
+        .btn-icon.danger:hover { background: var(--alert-red); border-color: var(--alert-red); }
+
         .timestamp { font-size: 0.75rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 
-        .add-task-box { background: var(--surface-accent); padding: 10px; border-radius: 6px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; }
-        .add-task-row { display: flex; gap: 8px; flex-wrap: wrap; }
+        .add-task-box { background: var(--surface-accent); padding: 10px; border-radius: 6px; display: flex; flex-direction: column; gap: 8px; }
+        .add-task-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
         .add-task-input { flex-grow: 1; background: #121212; border: 1px solid var(--border); color: #fff; padding: 8px; border-radius: 4px; font-size: 0.85rem; min-width: 140px; }
         .add-task-select { background: #121212; border: 1px solid var(--border); color: #fff; padding: 8px; border-radius: 4px; font-size: 0.85rem; }
 
@@ -114,12 +148,13 @@
 
         /* PRINT STYLES FOR DAILY LOG PDF */
         @media print {
+            body:not(.printing-label) .panel.collapsed .panel-body { display: flex !important; }
             body:not(.printing-label) { background-color: #fff !important; color: #000 !important; font-size: 10pt; }
-            body:not(.printing-label) header, body:not(.printing-label) .mode-strip, body:not(.printing-label) .add-task-box, body:not(.printing-label) .btn-action, body:not(.printing-label) .btn-secondary, body:not(.printing-label) .btn-temp, body:not(.printing-label) .header-actions, body:not(.printing-label) .timer-controls, body:not(.printing-label) .add-task-row, body:not(.printing-label) .modal-overlay, body:not(.printing-label) .btn-print { display: none !important; }
+            body:not(.printing-label) header, body:not(.printing-label) .mode-strip, body:not(.printing-label) .add-task-box, body:not(.printing-label) .btn-action, body:not(.printing-label) .btn-secondary, body:not(.printing-label) .btn-temp, body:not(.printing-label) .header-actions, body:not(.printing-label) .timer-controls, body:not(.printing-label) .add-task-row, body:not(.printing-label) .modal-overlay, body:not(.printing-label) .btn-print, body:not(.printing-label) .task-actions { display: none !important; }
             body:not(.printing-label) main { display: block !important; }
             body:not(.printing-label) .panel { background: #fff !important; color: #000 !important; border: 1px solid #ccc !important; margin-bottom: 15px; page-break-inside: avoid; }
-            body:not(.printing-label) .panel-header h2 { color: #000 !important; }
-            body:not(.printing-label) .checklist-item { background: #fff !important; color: #000 !important; border: 1px solid #eee !important; }
+            body:not(.printing-label) .panel-header h2, body:not(.printing-label) .checklist-col-title { color: #000 !important; }
+            body:not(.printing-label) .checklist-item, body:not(.printing-label) .checklist-column { background: #fff !important; color: #000 !important; border: 1px solid #eee !important; }
             body:not(.printing-label) table.ledger th { background-color: #eee !important; color: #000 !important; }
             body:not(.printing-label) table.ledger td { background-color: #fff !important; color: #000 !important; }
             .print-header { display: block !important; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px; }
@@ -149,12 +184,10 @@
         </div>
 
         <div class="header-actions">
-            <!-- Bluetooth Connection Button -->
             <button onclick="connectBluetoothPrinter()" class="btn-secondary" style="background: rgba(184,115,51,0.2); border: 1px solid var(--copper); color: var(--copper);">
                 <span>🖨️</span> <span id="bt-status">Connect Munbyn</span>
             </button>
 
-            <!-- Active Staff Operator Toggle -->
             <div class="staff-selector-box">
                 <label for="active-staff-select">Operator:</label>
                 <select id="active-staff-select" class="staff-select" onchange="updateActiveStaff()">
@@ -182,12 +215,72 @@
     </div>
 
     <main>
-        <!-- COLD HOLDING LOG -->
-        <section class="panel">
-            <div class="panel-header">
-                <h2>Cold Holding Audit Log</h2>
+        <!-- OPENING & CLOSING CHECKLISTS (DUAL SEPARATE LISTS) -->
+        <section class="panel panel-full" id="panel-checklists">
+            <div class="panel-header" onclick="togglePanelCollapse('panel-checklists')">
+                <div class="panel-header-left">
+                    <span class="collapse-chevron">▼</span>
+                    <h2>Opening & Closing SFBB Safety Checklists</h2>
+                </div>
+                <div class="panel-header-right">
+                    <span id="checklist-summary-badge">Click to expand / collapse</span>
+                </div>
             </div>
-            <div>
+
+            <div class="panel-body">
+                <div class="checklists-dual-grid">
+                    <!-- OPENING CHECKS COLUMN -->
+                    <div class="checklist-column">
+                        <div class="checklist-col-header">
+                            <span class="checklist-col-title opening">🌅 Opening Checks</span>
+                            <span class="timestamp" id="opening-progress-label">0/0</span>
+                        </div>
+
+                        <div class="add-task-box">
+                            <div class="add-task-row">
+                                <input type="text" id="new-opening-task" class="add-task-input" placeholder="Add opening check task...">
+                                <input type="date" id="new-opening-date" class="add-task-input" style="max-width:150px; color-scheme:dark;" title="Optional scheduled date (leave blank for daily)">
+                                <button class="btn-action" onclick="addChecklistTask('opening')">+ Add</button>
+                            </div>
+                        </div>
+
+                        <div id="opening-checklist-list" style="display:flex; flex-direction:column; gap:6px;"></div>
+                    </div>
+
+                    <!-- CLOSING CHECKS COLUMN -->
+                    <div class="checklist-column">
+                        <div class="checklist-col-header">
+                            <span class="checklist-col-title closing">🌙 Closing Checks</span>
+                            <span class="timestamp" id="closing-progress-label">0/0</span>
+                        </div>
+
+                        <div class="add-task-box">
+                            <div class="add-task-row">
+                                <input type="text" id="new-closing-task" class="add-task-input" placeholder="Add closing check task...">
+                                <input type="date" id="new-closing-date" class="add-task-input" style="max-width:150px; color-scheme:dark;" title="Optional scheduled date (leave blank for daily)">
+                                <button class="btn-action" style="background-color:var(--copper); color:#fff;" onclick="addChecklistTask('closing')">+ Add</button>
+                            </div>
+                        </div>
+
+                        <div id="closing-checklist-list" style="display:flex; flex-direction:column; gap:6px;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COLD HOLDING LOG -->
+        <section class="panel" id="panel-cold-holding">
+            <div class="panel-header" onclick="togglePanelCollapse('panel-cold-holding')">
+                <div class="panel-header-left">
+                    <span class="collapse-chevron">▼</span>
+                    <h2>Cold Holding Audit Log</h2>
+                </div>
+                <div class="panel-header-right">
+                    <span id="cold-summary-badge">Fridge: 4.0°C | Freezer: -18.0°C</span>
+                </div>
+            </div>
+
+            <div class="panel-body">
                 <div class="temp-row">
                     <div>
                         <h4 style="font-size:0.95rem;">Dedicated Business Fridge</h4>
@@ -221,187 +314,222 @@
         </section>
 
         <!-- TIMERS & AUDIT RESET LOG -->
-        <section class="panel">
-            <div class="panel-header">
-                <h2>Interval Timers & Automated Resets</h2>
-            </div>
-            <div class="timer-grid">
-                <div class="timer-card active" id="timer-fridge">
-                    <div class="timer-title">Fridge Audit</div>
-                    <div class="timer-time" id="time-fridge">12:00:00</div>
-                    <div class="timer-controls"><button onclick="triggerRoutineReset('fridge')">Reset</button></div>
+        <section class="panel" id="panel-timers">
+            <div class="panel-header" onclick="togglePanelCollapse('panel-timers')">
+                <div class="panel-header-left">
+                    <span class="collapse-chevron">▼</span>
+                    <h2>Interval Timers & Automated Resets</h2>
                 </div>
-                <div class="timer-card active" id="timer-sanitize">
-                    <div class="timer-title">Sanitisation</div>
-                    <div class="timer-time" id="time-sanitize">02:00:00</div>
-                    <div class="timer-controls"><button onclick="triggerRoutineReset('sanitize')">Reset</button></div>
-                </div>
-                <div class="timer-card" id="timer-bake">
-                    <div class="timer-title">Oven / Bake</div>
-                    <div class="timer-time" id="time-bake">00:45:00</div>
-                    <div class="timer-controls">
-                        <button onclick="adjustBakeTimer(5)">+5m</button>
-                        <button onclick="toggleBakeTimer()" id="btn-bake-toggle">Start</button>
-                    </div>
-                </div>
-                <div class="timer-card active" id="timer-waste">
-                    <div class="timer-title">Bin Pull</div>
-                    <div class="timer-time" id="time-waste">04:00:00</div>
-                    <div class="timer-controls"><button onclick="triggerRoutineReset('waste')">Reset</button></div>
+                <div class="panel-header-right">
+                    <span>Click to expand / collapse</span>
                 </div>
             </div>
 
-            <div class="spreadsheet-container" style="margin-top: 15px;">
-                <h4 style="font-size:0.75rem; color:var(--brand-green); margin: 8px 0;">INTERVAL RESET TIMESTAMP AUDIT</h4>
-                <table class="ledger">
-                    <thead>
-                        <tr>
-                            <th style="width: 15%;">Time</th>
-                            <th>Action Recorded</th>
-                            <th style="width: 25%;">Logged By</th>
-                        </tr>
-                    </thead>
-                    <tbody id="routine-log-body"></tbody>
-                </table>
+            <div class="panel-body">
+                <div class="timer-grid">
+                    <div class="timer-card active" id="timer-fridge">
+                        <div class="timer-title">Fridge Audit</div>
+                        <div class="timer-time" id="time-fridge">12:00:00</div>
+                        <div class="timer-controls"><button onclick="triggerRoutineReset('fridge')">Reset</button></div>
+                    </div>
+                    <div class="timer-card active" id="timer-sanitize">
+                        <div class="timer-title">Sanitisation</div>
+                        <div class="timer-time" id="time-sanitize">02:00:00</div>
+                        <div class="timer-controls"><button onclick="triggerRoutineReset('sanitize')">Reset</button></div>
+                    </div>
+                    <div class="timer-card" id="timer-bake">
+                        <div class="timer-title">Oven / Bake</div>
+                        <div class="timer-time" id="time-bake">00:45:00</div>
+                        <div class="timer-controls">
+                            <button onclick="adjustBakeTimer(5)">+5m</button>
+                            <button onclick="toggleBakeTimer()" id="btn-bake-toggle">Start</button>
+                        </div>
+                    </div>
+                    <div class="timer-card active" id="timer-waste">
+                        <div class="timer-title">Bin Pull</div>
+                        <div class="timer-time" id="time-waste">04:00:00</div>
+                        <div class="timer-controls"><button onclick="triggerRoutineReset('waste')">Reset</button></div>
+                    </div>
+                </div>
+
+                <div class="spreadsheet-container" style="margin-top: 10px;">
+                    <h4 style="font-size:0.75rem; color:var(--brand-green); margin: 8px;">INTERVAL RESET TIMESTAMP AUDIT</h4>
+                    <table class="ledger">
+                        <thead>
+                            <tr>
+                                <th style="width: 15%;">Time</th>
+                                <th>Action Recorded</th>
+                                <th style="width: 25%;">Logged By</th>
+                            </tr>
+                        </thead>
+                        <tbody id="routine-log-body"></tbody>
+                    </table>
+                </div>
             </div>
         </section>
 
         <!-- OPENED GOODS & BARCODE TRACKER -->
-        <section class="panel">
-            <div class="panel-header">
-                <h2>Active Opened Pantry Goods</h2>
-            </div>
-
-            <div class="add-task-box">
-                <span style="font-size:0.75rem; font-weight:bold; color:var(--brand-green);">+ SCAN OR ADD OPENED INGREDIENT</span>
-                <div class="add-task-row">
-                    <input type="text" id="barcode-input" class="add-task-input" placeholder="Scan Barcode (EAN) or Type Name..." style="flex-grow:2;">
-                    <button class="btn-action" onclick="fetchAndReviewProduct()">Scan & Review</button>
-                    <button class="btn-secondary" id="btn-cam-toggle" onclick="toggleCameraScanner()">📷 Camera</button>
+        <section class="panel" id="panel-opened-goods">
+            <div class="panel-header" onclick="togglePanelCollapse('panel-opened-goods')">
+                <div class="panel-header-left">
+                    <span class="collapse-chevron">▼</span>
+                    <h2>Active Opened Pantry Goods</h2>
                 </div>
-                <div id="camera-scanner-view"></div>
+                <div class="panel-header-right">
+                    <span id="opened-count-badge">0 items</span>
+                </div>
             </div>
 
-            <div class="spreadsheet-container">
-                <table class="ledger">
-                    <thead>
-                        <tr>
-                            <th>Opened Date</th>
-                            <th>Ingredient Description</th>
-                            <th>14 Allergens</th>
-                            <th>Use-By / Expiry</th>
-                            <th>Operator</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody id="pantry-log-body"></tbody>
-                </table>
+            <div class="panel-body">
+                <div class="add-task-box">
+                    <span style="font-size:0.75rem; font-weight:bold; color:var(--brand-green);">+ SCAN OR ADD OPENED INGREDIENT</span>
+                    <div class="add-task-row">
+                        <input type="text" id="barcode-input" class="add-task-input" placeholder="Scan Barcode (EAN) or Type Name..." style="flex-grow:2;">
+                        <button class="btn-action" onclick="fetchAndReviewProduct()">Scan & Review</button>
+                        <button class="btn-secondary" id="btn-cam-toggle" onclick="toggleCameraScanner()">📷 Camera</button>
+                    </div>
+                    <div id="camera-scanner-view"></div>
+                </div>
+
+                <div class="spreadsheet-container">
+                    <table class="ledger">
+                        <thead>
+                            <tr>
+                                <th>Opened Date</th>
+                                <th>Ingredient Description</th>
+                                <th>14 Allergens</th>
+                                <th>Use-By / Expiry</th>
+                                <th>Operator</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pantry-log-body"></tbody>
+                    </table>
+                </div>
             </div>
         </section>
 
         <!-- BATCH PRODUCTION LOG WITH TRACEABILITY -->
-        <section class="panel">
-            <div class="panel-header">
-                <h2>Batch Cooking & Component Prep</h2>
+        <section class="panel" id="panel-batch-prep">
+            <div class="panel-header" onclick="togglePanelCollapse('panel-batch-prep')">
+                <div class="panel-header-left">
+                    <span class="collapse-chevron">▼</span>
+                    <h2>Batch Cooking & Component Prep</h2>
+                </div>
+                <div class="panel-header-right">
+                    <span id="batch-count-badge">0 batches</span>
+                </div>
             </div>
 
-            <div class="add-task-box">
-                <span style="font-size:0.75rem; font-weight:bold; color:var(--copper);">+ LOG NEW BATCH PREP (SPONGE, BUTTERCREAM, CURD, ETC.)</span>
-                <div class="add-task-row">
-                    <input type="text" id="batch-name-input" class="add-task-input" placeholder="Batch Description (e.g., Swiss Meringue Buttercream)..." style="flex-grow:2;">
-                    <select id="batch-shelf-days" class="add-task-input" style="max-width: 140px; background:#121212; color:#fff;">
-                        <option value="3">3 Days Expiry</option>
-                        <option value="5">5 Days Expiry</option>
-                        <option value="7" selected>7 Days Expiry</option>
-                        <option value="14">14 Days Expiry</option>
-                    </select>
-                </div>
+            <div class="panel-body">
+                <div class="add-task-box">
+                    <span style="font-size:0.75rem; font-weight:bold; color:var(--copper);">+ LOG NEW BATCH PREP (SPONGE, BUTTERCREAM, CURD, ETC.)</span>
+                    <div class="add-task-row">
+                        <input type="text" id="batch-name-input" class="add-task-input" placeholder="Batch Description (e.g., Swiss Meringue Buttercream)..." style="flex-grow:2;">
+                        <select id="batch-shelf-days" class="add-task-input" style="max-width: 140px; background:#121212; color:#fff;">
+                            <option value="3">3 Days Expiry</option>
+                            <option value="5">5 Days Expiry</option>
+                            <option value="7" selected>7 Days Expiry</option>
+                            <option value="14">14 Days Expiry</option>
+                        </select>
+                    </div>
 
-                <div style="margin-top: 4px;">
-                    <label style="font-size:0.75rem; color:var(--text-muted); display:block; margin-bottom:4px;">
-                        Select Opened Ingredients Used in This Batch:
-                    </label>
-                    <div id="batch-ingredient-checkboxes" style="display:flex; flex-direction:column; gap:6px; max-height:120px; overflow-y:auto; font-size:0.8rem; background:#121212; padding:8px; border-radius:4px; border:1px solid var(--border);">
-                        <span style="color:var(--text-muted);">No opened goods available.</span>
+                    <div style="margin-top: 4px;">
+                        <label style="font-size:0.75rem; color:var(--text-muted); display:block; margin-bottom:4px;">
+                            Select Opened Ingredients Used in This Batch:
+                        </label>
+                        <div id="batch-ingredient-checkboxes" style="display:flex; flex-direction:column; gap:6px; max-height:120px; overflow-y:auto; font-size:0.8rem; background:#121212; padding:8px; border-radius:4px; border:1px solid var(--border);">
+                            <span style="color:var(--text-muted);">No opened goods available.</span>
+                        </div>
+                    </div>
+
+                    <div style="text-align:right; margin-top:6px;">
+                        <button class="btn-action" style="background-color:var(--copper); color:#fff;" onclick="logNewBatch()">Record Batch</button>
                     </div>
                 </div>
 
-                <div style="text-align:right; margin-top:6px;">
-                    <button class="btn-action" style="background-color:var(--copper); color:#fff;" onclick="logNewBatch()">Record Batch</button>
+                <div class="spreadsheet-container">
+                    <table class="ledger">
+                        <thead>
+                            <tr>
+                                <th>Prep Date</th>
+                                <th>Batch Description</th>
+                                <th>Used Ingredients</th>
+                                <th>Use-By Date</th>
+                                <th>Operator</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="batch-ledger-body"></tbody>
+                    </table>
                 </div>
-            </div>
-
-            <div class="spreadsheet-container">
-                <table class="ledger">
-                    <thead>
-                        <tr>
-                            <th>Prep Date</th>
-                            <th>Batch Description</th>
-                            <th>Used Ingredients</th>
-                            <th>Use-By Date</th>
-                            <th>Operator</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody id="batch-ledger-body"></tbody>
-                </table>
             </div>
         </section>
 
         <!-- FINAL PRODUCT & BOX LABEL GENERATOR (6x4 Thermal Format) -->
-        <section class="panel" style="border: 2px solid var(--copper);">
-            <div class="panel-header">
-                <h2>Final Product & Box Label Generator (6x4 Thermal)</h2>
-            </div>
-            <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">
-                Select components used in this final build. The system automatically rolls up allergens, calculates shelf life, and formats a professional 6x4 master box label.
-            </p>
-
-            <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
-                <div style="background:var(--surface-accent); padding:10px; border-radius:6px;">
-                    <strong style="font-size:0.75rem; color:var(--brand-green); text-transform:uppercase; display:block; margin-bottom:8px;">1. Opened Ingredients Used:</strong>
-                    <div id="label-opened-checkboxes" style="display:flex; flex-direction:column; gap:6px; max-height:150px; overflow-y:auto; font-size:0.8rem;">
-                        <span style="color:var(--text-muted);">No opened goods loaded.</span>
-                    </div>
+        <section class="panel panel-full" id="panel-final-label" style="border: 2px solid var(--copper);">
+            <div class="panel-header" onclick="togglePanelCollapse('panel-final-label')">
+                <div class="panel-header-left">
+                    <span class="collapse-chevron">▼</span>
+                    <h2>Final Product & Box Label Generator (6x4 Thermal)</h2>
                 </div>
-
-                <div style="background:var(--surface-accent); padding:10px; border-radius:6px;">
-                    <strong style="font-size:0.75rem; color:var(--copper); text-transform:uppercase; display:block; margin-bottom:8px;">2. Batch Components Used:</strong>
-                    <div id="label-batch-checkboxes" style="display:flex; flex-direction:column; gap:6px; max-height:150px; overflow-y:auto; font-size:0.8rem;">
-                        <span style="color:var(--text-muted);">No batches loaded.</span>
-                    </div>
+                <div class="panel-header-right">
+                    <span>Click to expand / collapse</span>
                 </div>
             </div>
 
-            <div class="add-task-row" style="margin-bottom: 15px;">
-                <input type="text" id="final-product-name" class="add-task-input" placeholder="Final Product Title (e.g., Bespoke 3D Sculpted Celebration Cake)" style="flex-grow:2;">
-                <select id="final-storage-days" class="add-task-input" style="max-width: 160px; background:#121212; color:#fff;">
-                    <option value="2">Consume Within 2 Days</option>
-                    <option value="3" selected>Consume Within 3 Days</option>
-                    <option value="5">Consume Within 5 Days</option>
-                </select>
-                <button class="btn-action" onclick="generateFinalLabelPreview()">Generate 6x4 Label</button>
-            </div>
-        </section>
+            <div class="panel-body">
+                <p style="font-size: 0.8rem; color: var(--text-muted);">
+                    Select components used in this final build. The system automatically rolls up allergens, calculates shelf life, and formats a professional 6x4 master box label.
+                </p>
 
-        <!-- DYNAMIC CHECKLIST -->
-        <section class="panel">
-            <div class="panel-header">
-                <h2>SFBB Safety Checklists</h2>
-                <span id="current-day-label" style="font-size:0.8rem; color:var(--brand-green); font-weight:bold;">---</span>
-            </div>
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 15px;">
+                    <div style="background:var(--surface-accent); padding:10px; border-radius:6px;">
+                        <strong style="font-size:0.75rem; color:var(--brand-green); text-transform:uppercase; display:block; margin-bottom:8px;">1. Opened Ingredients Used:</strong>
+                        <div id="label-opened-checkboxes" style="display:flex; flex-direction:column; gap:6px; max-height:150px; overflow-y:auto; font-size:0.8rem;">
+                            <span style="color:var(--text-muted);">No opened goods loaded.</span>
+                        </div>
+                    </div>
 
-            <div class="add-task-box">
-                <span style="font-size:0.75rem; font-weight:bold; color:var(--brand-green);">+ ADD CUSTOM CHECKLIST ITEM</span>
+                    <div style="background:var(--surface-accent); padding:10px; border-radius:6px;">
+                        <strong style="font-size:0.75rem; color:var(--copper); text-transform:uppercase; display:block; margin-bottom:8px;">2. Batch Components Used:</strong>
+                        <div id="label-batch-checkboxes" style="display:flex; flex-direction:column; gap:6px; max-height:150px; overflow-y:auto; font-size:0.8rem;">
+                            <span style="color:var(--text-muted);">No batches loaded.</span>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="add-task-row">
-                    <input type="text" id="new-task-text" class="add-task-input" placeholder="e.g. Isomalt temp check...">
-                    <button class="btn-action" onclick="addCustomTask()">Add</button>
+                    <input type="text" id="final-product-name" class="add-task-input" placeholder="Final Product Title (e.g., Bespoke 3D Sculpted Celebration Cake)" style="flex-grow:2;">
+                    <select id="final-storage-days" class="add-task-input" style="max-width: 170px; background:#121212; color:#fff;">
+                        <option value="2">Consume Within 2 Days</option>
+                        <option value="3" selected>Consume Within 3 Days</option>
+                        <option value="5">Consume Within 5 Days</option>
+                    </select>
+                    <button class="btn-action" onclick="generateFinalLabelPreview()">Generate 6x4 Label</button>
                 </div>
             </div>
-
-            <div id="checklist-container"></div>
         </section>
     </main>
+
+    <!-- TASK CALENDAR SCHEDULE MODAL -->
+    <div class="modal-overlay" id="schedule-task-modal" style="display: none;">
+        <div class="modal-card" style="max-width: 400px;">
+            <h3>Schedule Checklist Task</h3>
+            <p id="schedule-task-preview" style="font-size:0.85rem; color:var(--text-main); font-weight:bold;"></p>
+            <div class="modal-form-group">
+                <label>Scheduled Date (Leave blank for Everyday)</label>
+                <input type="date" id="schedule-date-input" class="add-task-input" style="color-scheme:dark;">
+            </div>
+            <div style="display:flex; justify-content:space-between; gap:8px; margin-top:8px;">
+                <button type="button" class="btn-secondary" onclick="clearTaskScheduleDate()">Make Everyday</button>
+                <div style="display:flex; gap:8px;">
+                    <button type="button" class="btn-secondary" onclick="closeScheduleModal()">Cancel</button>
+                    <button type="button" class="btn-action" onclick="saveTaskScheduleDate()">Save Date</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- PRODUCT REVIEW & EDIT MODAL -->
     <div class="modal-overlay" id="product-modal" style="display: none;">
@@ -465,7 +593,7 @@
                 <h3 id="preview-title" style="font-size: 1.2rem; font-weight: bold; color: black; margin-bottom: 6px;">Product Name Here</h3>
                 
                 <div style="font-size: 0.75rem; display: flex; flex-direction: column; gap: 3px; margin-bottom: 8px;">
-                    <div><strong>Packed Date:</strong> <span id="preview-packed-date">---</span> &nbsp;|&nbsp; <strong>Use By:</strong> <span id="preview-expiry-date" style="font-size: 0.85rem; font-weight: bold;">---</span></div>
+                    <div><strong>Packed Date:</strong> <span id="preview-packed-date">---</span>  |  <strong>Use By:</strong> <span id="preview-expiry-date" style="font-size: 0.85rem; font-weight: bold;">---</span></div>
                     <div><strong>Storage:</strong> Keep refrigerated below 5°C.</div>
                 </div>
 
@@ -527,6 +655,7 @@
             collection,  
             addDoc,  
             deleteDoc,
+            setDoc,
             doc,
             onSnapshot,  
             query,  
@@ -546,18 +675,13 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
-        enableIndexedDbPersistence(db, { synchronizeTabs: true }).catch((err) => {
-            if (err.code == 'failed-precondition') {
-                console.warn('Multiple tabs open, persistence limited.');
-            } else if (err.code == 'unimplemented') {
-                console.warn('Browser does not support persistence.');
-            }
-        });
+        enableIndexedDbPersistence(db, { synchronizeTabs: true }).catch(() => {});
 
         window.db = db;
         window.collection = collection;
         window.addDoc = addDoc;
         window.deleteDoc = deleteDoc;
+        window.setDoc = setDoc;
         window.doc = doc;
         window.onSnapshot = onSnapshot;
         window.query = query;
@@ -566,7 +690,8 @@
         window.dbCollections = {
             routineLogs: collection(db, "routineLogs"),
             openedIngredients: collection(db, "openedIngredients"),
-            batchPrep: collection(db, "batchPrep")
+            batchPrep: collection(db, "batchPrep"),
+            checklistTasks: collection(db, "checklistTasks")
         };
 
         onSnapshot(query(window.dbCollections.routineLogs, orderBy("timestamp", "desc")), (snapshot) => {
@@ -576,6 +701,7 @@
 
         onSnapshot(query(window.dbCollections.openedIngredients, orderBy("timestamp", "desc")), (snapshot) => {
             state.openedIngredients = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            document.getElementById('opened-count-badge').innerText = `${state.openedIngredients.length} items`;
             renderPantryLog();
             renderLabelCheckboxes(state.openedIngredients, 'opened');
             renderBatchIngredientCheckboxes(state.openedIngredients);
@@ -583,12 +709,30 @@
 
         onSnapshot(query(window.dbCollections.batchPrep, orderBy("timestamp", "desc")), (snapshot) => {
             state.batches = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            document.getElementById('batch-count-badge').innerText = `${state.batches.length} batches`;
             renderBatchTable();
             renderLabelCheckboxes(state.batches, 'batch');
+        });
+
+        onSnapshot(window.dbCollections.checklistTasks, async (snapshot) => {
+            if (snapshot.empty) {
+                await seedDefaultChecklistTasks();
+                return;
+            }
+            const tasks = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+            state.openingTasks = tasks.filter(t => t.category === 'opening').sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+            state.closingTasks = tasks.filter(t => t.category === 'closing').sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+            renderBothChecklists();
         });
     </script>
 
     <script>
+        // PANEL COLLAPSE TOGGLE
+        function togglePanelCollapse(panelId) {
+            const panel = document.getElementById(panelId);
+            if (panel) panel.classList.toggle('collapsed');
+        }
+
         // WEB BLUETOOTH PRINTER INTEGRATION (MUNBYN RW403B)
         let bluetoothDevice = null;
         let gattCharacteristic = null;
@@ -597,7 +741,6 @@
             const statusElem = document.getElementById('bt-status');
             try {
                 statusElem.innerText = "Searching...";
-                
                 bluetoothDevice = await navigator.bluetooth.requestDevice({
                     filters: [
                         { namePrefix: 'RW403B' },
@@ -620,32 +763,6 @@
             }
         }
 
-        async function directPrintLabel(itemName, lotNo, expiryDate) {
-            if (gattCharacteristic) {
-                try {
-                    const tsplCommand = 
-                        `SIZE 58 mm, 40 mm\n` +
-                        `GAP 2 mm, 0 mm\n` +
-                        `CLS\n` +
-                        `TEXT 30,20,"3",0,1,1,"THE CAKE FORGE"\n` +
-                        `TEXT 30,60,"2",0,1,1,"ITEM: ${itemName}"\n` +
-                        `TEXT 30,90,"2",0,1,1,"LOT:  ${lotNo}"\n` +
-                        `TEXT 30,120,"2",0,1,1,"EXP:  ${expiryDate}"\n` +
-                        `PRINT 1,1\n`;
-
-                    const encoder = new TextEncoder();
-                    await gattCharacteristic.writeValue(encoder.encode(tsplCommand));
-                    return;
-                } catch (e) {
-                    console.warn("Direct Bluetooth send failed, falling back to window print:", e);
-                }
-            }
-
-            document.body.classList.add('printing-label');
-            window.print();
-            document.body.classList.remove('printing-label');
-        }
-
         function printThermalLabel() {
             document.body.classList.add('printing-label');
             window.print();
@@ -664,53 +781,229 @@
             "Celery", "Mustard", "Lupin", "Sulphites", "Fish", "Crustaceans", "Molluscs"
         ];
 
+        const DEFAULT_OPENING_TASKS = [
+            "Clear family items and personal belongings out of production spaces.",
+            "Verify pet isolation from kitchen and food storage zones.",
+            "Disinfect primary food contact surfaces & equipment (BS EN 1276).",
+            "Verify clean chef whites/apron put on & hair tied back/covered.",
+            "Handwashing sink stocked with warm water, anti-bacterial soap & paper towels.",
+            "Fridge & freezer operating within target ranges (Fridge <5°C, Freezer <-18°C).",
+            "Verify clean mixing bowls, pans, and staging gear ready."
+        ];
+
+        const DEFAULT_CLOSING_TASKS = [
+            "All food covered, labeled, and dated before cold holding storage.",
+            "Sanitise all food contact surfaces, mixers, and touchpoints (BS EN 1276).",
+            "Empty food waste and take bin liner to external waste bin.",
+            "Sweep and mop kitchen floor.",
+            "Ensure all appliances (ovens, hobs, warmers) are safely turned off."
+        ];
+
         let modalSelectedAllergens = new Set();
         let html5QrCode = null;
         let activeExpiryMode = 'days';
         let activeStaff = "Primary Baker";
         let activeLockoutContext = null;
+        let editingScheduleTaskId = null;
 
         let state = {
             mode: "STANDARD",
             fridgeTemp: 4.0, 
             freezerTemp: -18.0,
-            fridgeAction: "",
-            completedTasks: {},
-            customTasks: [],
+            openingTasks: [],
+            closingTasks: [],
             batches: [],
             openedIngredients: [],
             routineAuditLog: [],
             timers: { fridge: 12 * 3600, sanitize: 2 * 3600, waste: 4 * 3600, bake: 45 * 60 },
             bakeTimerRunning: false,
-            intervals: { fridge: 12, sanitize: 2, waste: 4 },
-            preSessionChecklist: [
-                "Clear family items and personal belongings out of production spaces.",
-                "Verify absolute pet isolation from kitchen and food storage zones.",
-                "Disinfect primary food contact surfaces & equipment (BS EN 1276).",
-                "Verify clean chef whites/apron put on & hair tied back/covered.",
-                "Handwashing sink stocked with warm water, anti-bacterial soap, & paper towels.",
-                "Fridge & freezer operating within target temp ranges (Fridge <5°C, Freezer <-18°C).",
-                "Verify clean mixing bowls, pans, and staging gear ready."
-            ],
-            closingChecklist: [
-                "All food covered, labeled, and dated before cold holding storage.",
-                "Sanitise all food contact surfaces, mixers, and touchpoints (BS EN 1276).",
-                "Empty food waste and take bin liner to external waste bin.",
-                "Sweep and mop kitchen floor.",
-                "Ensure all appliances (ovens, hobs, warmers) are safely turned off."
-            ]
+            intervals: { fridge: 12, sanitize: 2, waste: 4 }
         };
+
+        function getTodayISO() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function formatISOToGB(isoStr) {
+            if (!isoStr) return "";
+            const [y, m, d] = isoStr.split('-');
+            return `${d}/${m}/${y}`;
+        }
+
+        async function seedDefaultChecklistTasks() {
+            if (!window.db || !window.dbCollections) return;
+            const promises = [];
+            DEFAULT_OPENING_TASKS.forEach((text, idx) => {
+                promises.push(window.addDoc(window.dbCollections.checklistTasks, {
+                    category: 'opening',
+                    text,
+                    scheduledDate: '',
+                    checked: false,
+                    order: idx
+                }));
+            });
+            DEFAULT_CLOSING_TASKS.forEach((text, idx) => {
+                promises.push(window.addDoc(window.dbCollections.checklistTasks, {
+                    category: 'closing',
+                    text,
+                    scheduledDate: '',
+                    checked: false,
+                    order: idx
+                }));
+            });
+            await Promise.all(promises);
+        }
+
+        function renderChecklistColumn(tasks, containerId, progressId) {
+            const container = document.getElementById(containerId);
+            const progressEl = document.getElementById(progressId);
+            if (!container) return;
+
+            const todayISO = getTodayISO();
+            const visibleTasks = tasks.filter(t => !t.scheduledDate || t.scheduledDate === todayISO);
+            const hiddenScheduled = tasks.filter(t => t.scheduledDate && t.scheduledDate !== todayISO);
+
+            const checkedCount = visibleTasks.filter(t => t.checked).length;
+            if (progressEl) progressEl.innerText = `${checkedCount}/${visibleTasks.length} today`;
+
+            let html = '';
+            if (!visibleTasks.length) {
+                html += `<div style="font-size:0.8rem; color:var(--text-muted); padding:8px;">No tasks due today.</div>`;
+            } else {
+                html += visibleTasks.map(task => {
+                    const badgeHtml = task.scheduledDate
+                        ? `<span class="schedule-badge due-today">📅 Scheduled Today (${formatISOToGB(task.scheduledDate)})</span>`
+                        : `<span class="schedule-badge">Everyday</span>`;
+
+                    return `
+                        <div class="checklist-item ${task.checked ? 'checked' : ''}">
+                            <div class="checklist-main-click" onclick="toggleChecklistTask('${task.id}', ${!task.checked})">
+                                <div class="checkbox-mock"></div>
+                                <div class="task-content">
+                                    <div class="task-text">${escapeHtml(task.text)}</div>
+                                    <div class="task-meta">${badgeHtml}</div>
+                                </div>
+                            </div>
+                            <div class="task-actions">
+                                <button type="button" class="btn-icon" title="Schedule date" onclick="openScheduleModal('${task.id}')">📅</button>
+                                <button type="button" class="btn-icon danger" title="Remove task" onclick="deleteChecklistTask('${task.id}')">✕</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            if (hiddenScheduled.length) {
+                html += `<div style="margin-top:6px; padding-top:6px; border-top:1px dashed var(--border); font-size:0.75rem; color:var(--text-muted);">
+                    <strong style="display:block; margin-bottom:4px;">Future Scheduled Tasks (${hiddenScheduled.length}):</strong>
+                    ${hiddenScheduled.map(t => `
+                        <div style="display:flex; justify-content:space-between; align-items:center; padding:4px 6px; background:#121212; border-radius:4px; margin-bottom:4px;">
+                            <span>${escapeHtml(t.text)} <strong style="color:var(--alert-amber);">(${formatISOToGB(t.scheduledDate)})</strong></span>
+                            <span style="display:flex; gap:4px;">
+                                <button type="button" class="btn-icon" onclick="openScheduleModal('${t.id}')">📅</button>
+                                <button type="button" class="btn-icon danger" onclick="deleteChecklistTask('${t.id}')">✕</button>
+                            </span>
+                        </div>
+                    `).join('')}
+                </div>`;
+            }
+
+            container.innerHTML = html;
+        }
+
+        function renderBothChecklists() {
+            renderChecklistColumn(state.openingTasks, 'opening-checklist-list', 'opening-progress-label');
+            renderChecklistColumn(state.closingTasks, 'closing-checklist-list', 'closing-progress-label');
+            const totalDone = state.openingTasks.filter(t => t.checked).length + state.closingTasks.filter(t => t.checked).length;
+            const totalAll = state.openingTasks.length + state.closingTasks.length;
+            const badge = document.getElementById('checklist-summary-badge');
+            if (badge) badge.innerText = `${totalDone}/${totalAll} completed`;
+        }
+
+        async function addChecklistTask(category) {
+            const inputId = category === 'opening' ? 'new-opening-task' : 'new-closing-task';
+            const dateId = category === 'opening' ? 'new-opening-date' : 'new-closing-date';
+            const text = document.getElementById(inputId).value.trim();
+            const scheduledDate = document.getElementById(dateId).value || '';
+
+            if (!text) {
+                alert("Please enter a checklist task.");
+                return;
+            }
+
+            if (window.db && window.dbCollections) {
+                await window.addDoc(window.dbCollections.checklistTasks, {
+                    category,
+                    text,
+                    scheduledDate,
+                    checked: false,
+                    order: Date.now()
+                });
+            }
+
+            document.getElementById(inputId).value = '';
+            document.getElementById(dateId).value = '';
+        }
+
+        async function toggleChecklistTask(taskId, newChecked) {
+            if (!window.db) return;
+            await window.setDoc(window.doc(window.db, "checklistTasks", taskId), { checked: newChecked }, { merge: true });
+        }
+
+        async function deleteChecklistTask(taskId) {
+            if (!window.db) return;
+            if (confirm("Remove this task from the checklist?")) {
+                await window.deleteDoc(window.doc(window.db, "checklistTasks", taskId));
+            }
+        }
+
+        function findChecklistTask(taskId) {
+            return [...state.openingTasks, ...state.closingTasks].find(t => t.id === taskId) || null;
+        }
+
+        function openScheduleModal(taskId) {
+            const task = findChecklistTask(taskId);
+            if (!task) return;
+            editingScheduleTaskId = taskId;
+            document.getElementById('schedule-task-preview').innerText = task.text;
+            document.getElementById('schedule-date-input').value = task.scheduledDate || '';
+            document.getElementById('schedule-task-modal').style.display = 'flex';
+        }
+
+        function closeScheduleModal() {
+            editingScheduleTaskId = null;
+            document.getElementById('schedule-task-modal').style.display = 'none';
+        }
+
+        async function saveTaskScheduleDate() {
+            if (!editingScheduleTaskId || !window.db) return;
+            const dateVal = document.getElementById('schedule-date-input').value || '';
+            await window.setDoc(window.doc(window.db, "checklistTasks", editingScheduleTaskId), { scheduledDate: dateVal }, { merge: true });
+            closeScheduleModal();
+        }
+
+        async function clearTaskScheduleDate() {
+            if (!editingScheduleTaskId || !window.db) return;
+            await window.setDoc(window.doc(window.db, "checklistTasks", editingScheduleTaskId), { scheduledDate: '' }, { merge: true });
+            closeScheduleModal();
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({ '&':'&','<':'<','>':'>','"':'"',"'":''' }[m]));
+        }
 
         function updateActiveStaff() {
             activeStaff = document.getElementById('active-staff-select').value;
         }
 
-        // Live Clock Engine
         function updateClock() {
             const now = new Date();
             const timeStr = now.toLocaleTimeString([], { hour12: false });
             const dateStr = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-            
             const clockEl = document.getElementById('clock');
             const dateEl = document.getElementById('date');
             if (clockEl) clockEl.textContent = timeStr;
@@ -719,7 +1012,6 @@
         setInterval(updateClock, 1000);
         updateClock();
 
-        // TIMER & COUNTDOWN ENGINE
         function formatSeconds(seconds) {
             const h = Math.floor(seconds / 3600).toString().padStart(2, '0');
             const m = Math.floor((seconds % 3600) / 60).toString().padStart(2, '0');
@@ -764,46 +1056,35 @@
         async function triggerRoutineReset(routineKey) {
             const labels = { fridge: "Fridge Audit Reset", sanitize: "Sanitisation Routine Reset", waste: "Bin Pull & Sanitise Reset" };
             const actionName = labels[routineKey] || routineKey;
-            
             state.timers[routineKey] = state.intervals[routineKey] * 3600;
             updateTimersDisplay();
 
             if (window.db && window.dbCollections) {
-                try {
-                    await addDoc(window.dbCollections.routineLogs, {
-                        timestamp: new Date().toLocaleTimeString('en-GB'),
-                        date: new Date().toLocaleDateString('en-GB'),
-                        action: actionName,
-                        staff: activeStaff
-                    });
-                } catch (e) {
-                    console.error("Firebase sync error for routine reset:", e);
-                }
+                await window.addDoc(window.dbCollections.routineLogs, {
+                    timestamp: new Date().toLocaleTimeString('en-GB'),
+                    date: new Date().toLocaleDateString('en-GB'),
+                    action: actionName,
+                    staff: activeStaff
+                });
             }
         }
 
         function renderRoutineLogsTable() {
             const tbody = document.getElementById('routine-log-body');
             if (!tbody) return;
-            tbody.innerHTML = '';
-            
-            if (state.routineAuditLog.length === 0) {
+            if (!state.routineAuditLog.length) {
                 tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; color:var(--text-muted);">No reset logs recorded yet today.</td></tr>`;
                 return;
             }
-
-            state.routineAuditLog.forEach(log => {
-                tbody.innerHTML += `
-                    <tr>
-                        <td class="timestamp">${log.timestamp || '---'}</td>
-                        <td>${log.action || '---'}</td>
-                        <td>${log.staff || 'Primary Baker'}</td>
-                    </tr>
-                `;
-            });
+            tbody.innerHTML = state.routineAuditLog.map(log => `
+                <tr>
+                    <td class="timestamp">${log.timestamp || '---'}</td>
+                    <td>${log.action || '---'}</td>
+                    <td>${log.staff || 'Primary Baker'}</td>
+                </tr>
+            `).join('');
         }
 
-        // BAKE TIMER CONTROLS
         function toggleBakeTimer() {
             state.bakeTimerRunning = !state.bakeTimerRunning;
             document.getElementById('btn-bake-toggle').innerText = state.bakeTimerRunning ? "Pause" : "Start";
@@ -815,21 +1096,16 @@
             updateTimersDisplay();
         }
 
-        // TEMPERATURE AUDIT LOG & SAFETY LOCKOUT VALIDATION
         function adjustTemp(type, delta) {
             if (type === 'fridge') {
                 state.fridgeTemp = Math.round((state.fridgeTemp + delta) * 10) / 10;
                 document.getElementById('fridge-val').innerText = `${state.fridgeTemp.toFixed(1)}°C`;
-                const devPanel = document.getElementById('fridge-deviation');
-                if (state.fridgeTemp > 5.0) {
-                    devPanel.style.display = 'block';
-                } else {
-                    devPanel.style.display = 'none';
-                }
-            } else if (type === 'freezer') {
+                document.getElementById('fridge-deviation').style.display = state.fridgeTemp > 5.0 ? 'block' : 'none';
+            } else {
                 state.freezerTemp = Math.round((state.freezerTemp + delta) * 10) / 10;
                 document.getElementById('freezer-val').innerText = `${state.freezerTemp.toFixed(1)}°C`;
             }
+            document.getElementById('cold-summary-badge').innerText = `Fridge: ${state.fridgeTemp.toFixed(1)}°C | Freezer: ${state.freezerTemp.toFixed(1)}°C`;
         }
 
         function validateFridgeTemperature(tempValue, staffName) {
@@ -875,20 +1151,14 @@
                 alert("EHO Compliance Rule: You must record a corrective action before clearing this safety lockout.");
                 return;
             }
-
             if (window.db && window.dbCollections) {
-                try {
-                    await addDoc(window.dbCollections.routineLogs, {
-                        timestamp: new Date().toLocaleTimeString('en-GB'),
-                        date: new Date().toLocaleDateString('en-GB'),
-                        action: `[SAFETY LOCKOUT RESOLVED] ${activeLockoutContext.description} | Action: ${actionText}`,
-                        staff: activeLockoutContext.staff
-                    });
-                } catch (e) {
-                    console.error("Failed to sync lockout audit log:", e);
-                }
+                await window.addDoc(window.dbCollections.routineLogs, {
+                    timestamp: new Date().toLocaleTimeString('en-GB'),
+                    date: new Date().toLocaleDateString('en-GB'),
+                    action: `[SAFETY LOCKOUT RESOLVED] ${activeLockoutContext.description} | Action: ${actionText}`,
+                    staff: activeLockoutContext.staff
+                });
             }
-
             document.getElementById('safety-lockout-modal').style.display = 'none';
             activeLockoutContext = null;
             alert("Lockout cleared. Corrective action recorded to EHO audit trail.");
@@ -896,12 +1166,7 @@
 
         async function logTempEntry(type) {
             const val = type === 'fridge' ? state.fridgeTemp : state.freezerTemp;
-            
-            if (type === 'fridge') {
-                const isValid = validateFridgeTemperature(val, activeStaff);
-                if (!isValid) return; 
-            }
-
+            if (type === 'fridge' && !validateFridgeTemperature(val, activeStaff)) return;
             alert(`Logged ${type.toUpperCase()} temperature: ${val}°C (${activeStaff})`);
             if (type === 'fridge') {
                 document.getElementById('fridge-action').value = '';
@@ -909,63 +1174,14 @@
             }
         }
 
-        // OPERATIONAL MODE
         function setOperationalMode(mode) {
             state.mode = mode;
             ['standard', 'peak', 'warm'].forEach(m => {
                 document.getElementById(`mode-${m}`).classList.remove('active');
             });
             document.getElementById(`mode-${mode.toLowerCase()}`).classList.add('active');
-            renderChecklists();
         }
 
-        // CHECKLIST ENGINE
-        function renderChecklists() {
-            const container = document.getElementById('checklist-container');
-            if (!container) return;
-            container.innerHTML = '';
-
-            const list = state.mode === 'PEAK' ? state.preSessionChecklist : state.closingChecklist;
-            const titlePrefix = state.mode === 'PEAK' ? 'Peak Production Pre-Check' : 'Standard Closing Check';
-
-            document.getElementById('current-day-label').innerText = titlePrefix;
-
-            list.forEach((task, index) => {
-                const isChecked = state.completedTasks[index] || false;
-                container.innerHTML += `
-                    <div class="checklist-item ${isChecked ? 'checked' : ''}" onclick="toggleTask(${index})">
-                        <div class="checkbox-mock"></div>
-                        <div class="task-text">${task}</div>
-                    </div>
-                `;
-            });
-
-            state.customTasks.forEach((task, index) => {
-                const key = `custom_${index}`;
-                const isChecked = state.completedTasks[key] || false;
-                container.innerHTML += `
-                    <div class="checklist-item ${isChecked ? 'checked' : ''}" onclick="toggleTask('${key}')">
-                        <div class="checkbox-mock"></div>
-                        <div class="task-text">${task}</div>
-                    </div>
-                `;
-            });
-        }
-
-        function toggleTask(id) {
-            state.completedTasks[id] = !state.completedTasks[id];
-            renderChecklists();
-        }
-
-        function addCustomTask() {
-            const input = document.getElementById('new-task-text');
-            if (!input.value.trim()) return;
-            state.customTasks.push(input.value.trim());
-            input.value = '';
-            renderChecklists();
-        }
-
-        // PANTRY & BARCODE SCANNER LOGIC
         function toggleCameraScanner() {
             const scannerView = document.getElementById('camera-scanner-view');
             if (scannerView.style.display === 'block') {
@@ -983,8 +1199,8 @@
                         html5QrCode.stop().catch(() => {});
                         fetchAndReviewProduct();
                     },
-                    (errorMessage) => {}
-                ).catch(err => {
+                    () => {}
+                ).catch(() => {
                     alert("Camera access failed or unavailable.");
                     scannerView.style.display = 'none';
                 });
@@ -993,15 +1209,11 @@
 
         function fetchAndReviewProduct() {
             const inputVal = document.getElementById('barcode-input').value.trim();
-            if (!inputVal) {
-                alert("Please enter a barcode or product name.");
-                return;
-            }
+            if (!inputVal) { alert("Please enter a barcode or product name."); return; }
 
             let prodName = inputVal;
             let defaultDays = 14;
             let allergens = [];
-
             if (BARCODE_DB[inputVal]) {
                 prodName = BARCODE_DB[inputVal].name;
                 defaultDays = BARCODE_DB[inputVal].defaultDays;
@@ -1011,10 +1223,8 @@
             document.getElementById('modal-name').value = prodName;
             document.getElementById('modal-code').value = inputVal;
             document.getElementById('modal-pao-days').value = defaultDays;
-            
             modalSelectedAllergens.clear();
             allergens.forEach(a => modalSelectedAllergens.add(a));
-            
             renderModalAllergenGrid();
             setExpiryInputMode('days');
             document.getElementById('product-modal').style.display = 'flex';
@@ -1022,58 +1232,39 @@
 
         function renderModalAllergenGrid() {
             const grid = document.getElementById('modal-allergen-grid');
-            grid.innerHTML = '';
-            ALLERGEN_LIST.forEach(allergen => {
+            grid.innerHTML = ALLERGEN_LIST.map(allergen => {
                 const isSelected = modalSelectedAllergens.has(allergen);
-                grid.innerHTML += `
-                    <div class="allergen-chip ${isSelected ? 'selected' : ''}" onclick="toggleModalAllergen('${allergen}')">
-                        ${allergen}
-                    </div>
-                `;
-            });
+                return `<div class="allergen-chip ${isSelected ? 'selected' : ''}" onclick="toggleModalAllergen('${allergen}')">${allergen}</div>`;
+            }).join('');
         }
 
         function toggleModalAllergen(allergen) {
-            if (modalSelectedAllergens.has(allergen)) {
-                modalSelectedAllergens.delete(allergen);
-            } else {
-                modalSelectedAllergens.add(allergen);
-            }
+            if (modalSelectedAllergens.has(allergen)) modalSelectedAllergens.delete(allergen);
+            else modalSelectedAllergens.add(allergen);
             renderModalAllergenGrid();
         }
 
         function setExpiryInputMode(mode) {
             activeExpiryMode = mode;
-            if (mode === 'days') {
-                document.getElementById('btn-mode-days').classList.add('active');
-                document.getElementById('btn-mode-date').classList.remove('active');
-                document.getElementById('container-expiry-days').style.display = 'flex';
-                document.getElementById('container-expiry-date').style.display = 'none';
-            } else {
-                document.getElementById('btn-mode-date').classList.add('active');
-                document.getElementById('btn-mode-days').classList.remove('active');
-                document.getElementById('container-expiry-date').style.display = 'flex';
-                document.getElementById('container-expiry-days').style.display = 'none';
-            }
+            const isDays = mode === 'days';
+            document.getElementById('btn-mode-days').classList.toggle('active', isDays);
+            document.getElementById('btn-mode-date').classList.toggle('active', !isDays);
+            document.getElementById('container-expiry-days').style.display = isDays ? 'flex' : 'none';
+            document.getElementById('container-expiry-date').style.display = isDays ? 'none' : 'flex';
         }
 
         function setPresetDays(days) {
             document.getElementById('modal-pao-days').value = days;
         }
 
-        function closeProductModal() {
-            document.getElementById('product-modal').style.display = 'none';
-        }
-
-        function closeLabelModal() {
-            document.getElementById('print-label-modal').style.display = 'none';
-        }
+        function closeProductModal() { document.getElementById('product-modal').style.display = 'none'; }
+        function closeLabelModal() { document.getElementById('print-label-modal').style.display = 'none'; }
 
         async function saveProductFromModal() {
             const name = document.getElementById('modal-name').value;
             const code = document.getElementById('modal-code').value;
-            
             let expiryStr = "";
+
             if (activeExpiryMode === 'days') {
                 const days = parseInt(document.getElementById('modal-pao-days').value) || 14;
                 const expDate = new Date();
@@ -1081,82 +1272,63 @@
                 expiryStr = expDate.toLocaleDateString('en-GB');
             } else {
                 const dateVal = document.getElementById('modal-pao-date').value;
-                if (!dateVal) {
-                    alert("Please select a valid expiry date.");
-                    return;
-                }
+                if (!dateVal) { alert("Please select a valid expiry date."); return; }
                 expiryStr = new Date(dateVal).toLocaleDateString('en-GB');
             }
 
-            const isNotExpired = validateIngredientExpiry(name, expiryStr, activeStaff);
-            if (!isNotExpired) {
+            if (!validateIngredientExpiry(name, expiryStr, activeStaff)) {
                 closeProductModal();
-                return; 
+                return;
             }
 
-            const allergenArray = Array.from(modalSelectedAllergens);
-
             if (window.db && window.dbCollections) {
-                try {
-                    await addDoc(window.dbCollections.openedIngredients, {
-                        name: name,
-                        barcode: code || "MANUAL",
-                        allergens: allergenArray,
-                        expiryDate: expiryStr,
-                        timestamp: new Date().toLocaleDateString('en-GB'),
-                        staff: activeStaff
-                    });
-                    document.getElementById('barcode-input').value = '';
-                    closeProductModal();
-                } catch (e) {
-                    console.error("Error saving ingredient to Firestore:", e);
-                    alert("Failed to save opened ingredient.");
-                }
+                await window.addDoc(window.dbCollections.openedIngredients, {
+                    name,
+                    barcode: code || "MANUAL",
+                    allergens: Array.from(modalSelectedAllergens),
+                    expiryDate: expiryStr,
+                    timestamp: new Date().toLocaleDateString('en-GB'),
+                    staff: activeStaff
+                });
+                document.getElementById('barcode-input').value = '';
+                closeProductModal();
             }
         }
 
         function renderPantryLog() {
             const tbody = document.getElementById('pantry-log-body');
             if (!tbody) return;
-            tbody.innerHTML = '';
-
-            if (state.openedIngredients.length === 0) {
+            if (!state.openedIngredients.length) {
                 tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:20px;">No active opened goods.</td></tr>`;
                 return;
             }
-
-            state.openedIngredients.forEach(item => {
+            tbody.innerHTML = state.openedIngredients.map(item => {
                 validateIngredientExpiry(item.name, item.expiryDate, activeStaff);
-
                 const allergenTags = (item.allergens || []).map(a => `<span class="ingredient-tag">${a}</span>`).join(' ') || '<span style="color:#666;">None</span>';
-                tbody.innerHTML += `
+                return `
                     <tr>
                         <td class="timestamp">${item.timestamp || '---'}</td>
-                        <td><strong>${item.name}</strong></td>
+                        <td><strong>${escapeHtml(item.name)}</strong></td>
                         <td>${allergenTags}</td>
                         <td style="color: var(--success); font-weight: bold; font-variant-numeric: tabular-nums;">${item.expiryDate}</td>
                         <td>${item.staff || 'Primary Baker'}</td>
-                        <td>
-                            <button class="btn-print" onclick="deleteRecord('openedIngredients', '${item.id}')" style="background:#444;">🗑️ Clear</button>
-                        </td>
+                        <td><button class="btn-print" onclick="deleteRecord('openedIngredients', '${item.id}')" style="background:#444;">🗑️ Clear</button></td>
                     </tr>
                 `;
-            });
+            }).join('');
         }
 
         function renderBatchIngredientCheckboxes(items) {
             const container = document.getElementById('batch-ingredient-checkboxes');
             if (!container) return;
-
             if (!items.length) {
                 container.innerHTML = `<span style="color:var(--text-muted);">No opened goods available.</span>`;
                 return;
             }
-
             container.innerHTML = items.map(item => `
                 <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
-                    <input type="checkbox" class="batch-ing-chk" data-name="${item.name}" data-allergens='${JSON.stringify(item.allergens || [])}'>
-                    <span>${item.name} <small style="color:var(--text-muted);">(${item.expiryDate})</small></span>
+                    <input type="checkbox" class="batch-ing-chk" data-name="${escapeHtml(item.name)}" data-allergens='${JSON.stringify(item.allergens || [])}'>
+                    <span>${escapeHtml(item.name)} <small style="color:var(--text-muted);">(${item.expiryDate})</small></span>
                 </label>
             `).join('');
         }
@@ -1180,65 +1352,54 @@
             const exp = new Date();
             exp.setDate(now.getDate() + days);
 
-            const payload = {
-                name: name,
-                usedIngredients: usedIngredients.length ? usedIngredients : ['None specified'],
-                allergens: Array.from(batchAllergens),
-                expiryDate: exp.toLocaleDateString('en-GB'),
-                timestamp: now.toLocaleDateString('en-GB'),
-                staff: activeStaff
-            };
-
             if (window.db && window.dbCollections) {
-                try {
-                    await addDoc(window.dbCollections.batchPrep, payload);
-                    document.getElementById('batch-name-input').value = "";
-                    document.querySelectorAll('.batch-ing-chk').forEach(c => c.checked = false);
-                } catch (e) {
-                    console.error("Error logging batch:", e);
-                    alert("Failed to sync batch to Firestore.");
-                }
+                await window.addDoc(window.dbCollections.batchPrep, {
+                    name,
+                    usedIngredients: usedIngredients.length ? usedIngredients : ['None specified'],
+                    allergens: Array.from(batchAllergens),
+                    expiryDate: exp.toLocaleDateString('en-GB'),
+                    timestamp: now.toLocaleDateString('en-GB'),
+                    staff: activeStaff
+                });
+                document.getElementById('batch-name-input').value = "";
+                document.querySelectorAll('.batch-ing-chk').forEach(c => c.checked = false);
             }
         }
 
         function renderBatchTable() {
             const tbody = document.getElementById('batch-ledger-body');
             if (!tbody) return;
-            tbody.innerHTML = '';
-
-            if (state.batches.length === 0) {
+            if (!state.batches.length) {
                 tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:20px;">No active batches recorded.</td></tr>`;
                 return;
             }
-
-            state.batches.forEach(item => {
-                const usedHtml = (item.usedIngredients || []).map(i => `<span class="ingredient-tag">${i}</span>`).join(' ') || '<span style="color:#666;">None</span>';
-                tbody.innerHTML += `
+            tbody.innerHTML = state.batches.map(item => {
+                const usedHtml = (item.usedIngredients || []).map(i => `<span class="ingredient-tag">${escapeHtml(i)}</span>`).join(' ') || '<span style="color:#666;">None</span>';
+                return `
                     <tr>
                         <td class="timestamp" style="font-variant-numeric:tabular-nums;">${item.timestamp}</td>
-                        <td style="font-weight:600;">${item.name}</td>
+                        <td style="font-weight:600;">${escapeHtml(item.name)}</td>
                         <td>${usedHtml}</td>
                         <td style="color:var(--success); font-weight:bold; font-variant-numeric:tabular-nums;">${item.expiryDate}</td>
                         <td>${item.staff || 'Primary Baker'}</td>
                         <td><button class="btn-print" onclick="deleteRecord('batchPrep', '${item.id}')" style="background:#444;">🗑️ Clear</button></td>
                     </tr>
                 `;
-            });
+            }).join('');
         }
 
         function renderLabelCheckboxes(items, type) {
             const containerId = type === 'opened' ? 'label-opened-checkboxes' : 'label-batch-checkboxes';
             const container = document.getElementById(containerId);
             if (!container) return;
-            
             if (!items.length) {
                 container.innerHTML = `<span style="color:var(--text-muted);">None available.</span>`;
                 return;
             }
             container.innerHTML = items.map(item => `
                 <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
-                    <input type="checkbox" class="label-component-chk" data-type="${type}" data-name="${item.name}" data-allergens='${JSON.stringify(item.allergens || [])}'>
-                    <span>${item.name} <small style="color:var(--text-muted);">(${item.expiryDate})</small></span>
+                    <input type="checkbox" class="label-component-chk" data-type="${type}" data-name="${escapeHtml(item.name)}" data-allergens='${JSON.stringify(item.allergens || [])}'>
+                    <span>${escapeHtml(item.name)} <small style="color:var(--text-muted);">(${item.expiryDate})</small></span>
                 </label>
             `).join('');
         }
@@ -1286,7 +1447,7 @@
             window.print();
         }
 
-        renderChecklists();
+        renderBothChecklists();
     </script>
 </body>
 </html>
